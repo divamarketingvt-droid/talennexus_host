@@ -32,7 +32,6 @@
     // { label: 'Home', href: './' },
     {
       label: 'Services',
-      href: '#',
       columns: true,   // groups sit side by side on desktop (Recruitment | Campus Nexus)
       children: [
         {
@@ -64,7 +63,6 @@
     },
     {
       label: 'Industries',
-      href: '#',
       industries: true,
       heading: 'Sectors We Serve',
       // One page per industry — each page has White-Collar and Blue-Collar job tabs
@@ -105,6 +103,7 @@
     site-header .navbar, site-header .navbar * { box-sizing: border-box; }
     site-header .navbar { font-family: 'Inter', sans-serif; }
     site-header .navbar .nav-link { white-space: nowrap; }
+    site-header button.nav-link { background: none; border: 0; font: inherit; cursor: pointer; }
     site-header .navbar {
       background: var(--white);
       box-shadow: var(--shadow-sm);
@@ -818,7 +817,7 @@ site-header .navbar .btn-primary-custom.is-current { box-shadow: 0 0 0 3px #ffff
       return '<li class="nav-item"><a class="nav-link' + active + '" href="' + esc(resolve(item.href)) + '"' + target + '>' + esc(item.label) + '</a></li>';
     }
   return '<li class="nav-item dropdown">' +
-      '<a class="nav-link dropdown-toggle' + active + '" href="' + esc(resolve(item.href)) + '" role="button" data-bs-toggle="dropdown" aria-expanded="false">' + esc(item.label) + '</a>' +
+      '<button type="button" class="nav-link dropdown-toggle' + active + '" data-bs-toggle="dropdown" aria-expanded="false">' + esc(item.label) + '</button>' +
       '<ul class="dropdown-menu' + (item.industries ? ' dropdown-menu-industries' : '') + (item.columns ? ' dropdown-menu-columns' : '') + '">' +
       (item.heading ? '<li><div class="dropdown-industry-header">' + esc(item.heading) + '</div></li>' : '') +
       item.children.map(function (c) { return renderChild(item, c); }).join('') +

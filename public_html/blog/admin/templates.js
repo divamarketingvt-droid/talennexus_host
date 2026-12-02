@@ -19,7 +19,7 @@
     defaultImage: '/assets/talennexus-og.png',
     locale: 'en_IN',
     lang: 'en-IN',
-    version: '20261122'                      // cache-buster for blog.css / components
+    version: '20261202'                      // cache-buster for blog.css / components
   };
 
   var RESERVED = ['index', 'admin', 'images', 'posts', 'sitemap', 'blog'];
@@ -148,7 +148,8 @@
       '<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">\n' +
       '<link href="blog.css?v=' + SITE.version + '" rel="stylesheet">\n' +
       '<script src="' + r + 'components/site-header.js?v=' + SITE.version + '"></script>\n' +
-      '<script src="' + r + 'components/site-footer.js?v=' + SITE.version + '"></script>\n';
+      '<script src="' + r + 'components/site-footer.js?v=' + SITE.version + '"></script>\n' +
+      '<script src="' + r + 'components/site-call.js?v=' + SITE.version + '"></script>\n';
   }
 
   function jsonLd(obj) {

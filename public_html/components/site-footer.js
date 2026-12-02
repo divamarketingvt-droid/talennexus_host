@@ -22,11 +22,12 @@
   /* ------------------------------ DATA ------------------------------ */
   var FOOTER = {
     description: 'Empowering enterprises with intelligent HR solutions and SaaS platforms that drive workforce excellence.',
+    // Social profiles / legal pages: put the real URL in href. Empty = hidden (no dead "#" links).
     social: [
-      { icon: 'bi-linkedin', label: 'LinkedIn', href: '#' },
-      { icon: 'bi-twitter-x', label: 'X (Twitter)', href: '#' },
-      { icon: 'bi-facebook', label: 'Facebook', href: '#' },
-      { icon: 'bi-instagram', label: 'Instagram', href: '#' }
+      { icon: 'bi-linkedin', label: 'LinkedIn', href: '' },
+      { icon: 'bi-twitter-x', label: 'X (Twitter)', href: '' },
+      { icon: 'bi-facebook', label: 'Facebook', href: '' },
+      { icon: 'bi-instagram', label: 'Instagram', href: '' }
     ],
     columns: [
       {
@@ -57,11 +58,11 @@
       {
         title: 'Company',
         links: [
-          { label: 'About Us', href: '#' },
-          { label: 'Careers', href: '#' },
-          { label: 'Case Studies', href: '#' },
-          { label: 'Blog', href: '#' },
-          { label: 'Contact', href: '#' }
+          { label: 'About Us', href: 'about-us' },
+          { label: 'Careers', href: 'job_search/careers' },   // Find a Job page
+          { label: 'Case Studies', href: 'case-studies' },
+          { label: 'Blog', href: 'blog/' },
+          { label: 'Contact', href: 'contact' }
         ]
       },
       {
@@ -82,8 +83,8 @@
       { icon: 'bi-envelope-fill', text: 'connect@talennexus.com' }
     ],
     legal: [
-      { label: 'Privacy Policy', href: '#' },
-      { label: 'Terms of Service', href: '#' }
+      { label: 'Privacy Policy', href: '' },
+      { label: 'Terms of Service', href: '' }
     ]
   };
 
@@ -297,6 +298,7 @@
       return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
     });
   }
+  function hasUrl(x) { return !!x.href && x.href !== '#'; }
   function resolve(href) {
     if (!href || href.charAt(0) === '#' || /^(https?:|mailto:|tel:)/.test(href)) return href;
     return new URL(href, ROOT).href;
@@ -313,7 +315,7 @@
         '<img src="' + esc(resolve('assets/tl-logo.svg')) + '" alt="Talennexus" width="156" height="44" loading="lazy"></a></div>' +
       '<p class="footer-desc">' + esc(f.description) + '</p>' +
       '<div class="social-links">' +
-      f.social.map(function (s) {
+      f.social.filter(hasUrl).map(function (s) {
         return '<a href="' + esc(resolve(s.href)) + '" aria-label="' + esc(s.label) + '"><i class="bi ' + esc(s.icon) + '"></i></a>';
       }).join('') +
       '</div></div>' +
@@ -342,7 +344,7 @@
 
       '</div>' +
       '<div class="footer-bottom"><p>&copy; ' + new Date().getFullYear() + ' Talennexus. All Rights Reserved.' +
-      f.legal.map(function (l) { return ' | <a href="' + esc(resolve(l.href)) + '">' + esc(l.label) + '</a>'; }).join('') +
+      f.legal.filter(hasUrl).map(function (l) { return ' | <a href="' + esc(resolve(l.href)) + '">' + esc(l.label) + '</a>'; }).join('') +
       '</p></div>' +
       '</div></footer>';
   }
