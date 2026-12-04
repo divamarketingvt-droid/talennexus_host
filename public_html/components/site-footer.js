@@ -41,7 +41,7 @@
               { label: 'Technical Interview', href: 'technical-interview' },
               { label: 'Psychometric Assessment', href: 'psychometric-assessment' },
               { label: 'Exit Interview', href: 'exit-interview' },
-              { label: 'Payroll Services', href: 'payroll' }
+              { label: 'Payroll Services', href: 'payroll-outsourcing-services' }
             ]
           },
           {
@@ -59,7 +59,7 @@
         title: 'Company',
         links: [
           { label: 'About Us', href: 'about-us' },
-          { label: 'Careers', href: 'job_search/careers' },   // Find a Job page
+          { label: 'Careers', href: 'https://verifitech.zohorecruit.in/jobs/Careers' },   // Zoho Recruit job board (opens in a new tab)
           { label: 'Case Studies', href: 'case-studies' },
           { label: 'Blog', href: 'blog/' },
           { label: 'Contact', href: 'contact' }
@@ -73,7 +73,8 @@
           { label: 'Bangalore', href: 'recruitment-agency-in-bangalore' },
           { label: 'Mumbai', href: 'recruitment-agency-in-mumbai' },
           { label: 'Pune', href: 'recruitment-agency-in-pune' },
-          { label: 'Hyderabad', href: 'recruitment-agency-in-hyderabad' }
+          { label: 'Hyderabad', href: 'recruitment-agency-in-hyderabad' },
+          { label: 'Kochi', href: 'recruitment-agency-in-kochi' }
         ]
       }
     ],
@@ -83,8 +84,8 @@
       { icon: 'bi-envelope-fill', text: 'connect@talennexus.com' }
     ],
     legal: [
-      { label: 'Privacy Policy', href: '' },
-      { label: 'Terms of Service', href: '' }
+      { label: 'Privacy Policy', href: 'privacy-policy' },
+      { label: 'Terms & Conditions', href: 'terms-and-conditions' }
     ]
   };
 
@@ -304,6 +305,11 @@
     return new URL(href, ROOT).href;
   }
 
+  // External links (another website) open in a new tab
+  function ext(href) {
+    return /^https?:/.test(href) && href.indexOf(location.host) === -1 ? ' target="_blank" rel="noopener"' : '';
+  }
+
   /* ----------------------------- RENDER ----------------------------- */
   function template() {
     var f = FOOTER;
@@ -324,9 +330,9 @@
         return '<div class="col-lg-2 col-md-4"><h5>' + esc(col.title) + '</h5><ul class="footer-links">' +
           col.links.map(function (l) {
             var sub = l.children ? '<ul class="footer-sublinks">' + l.children.map(function (c) {
-              return '<li><a href="' + esc(resolve(c.href)) + '">' + esc(c.label) + '</a></li>';
+              return '<li><a href="' + esc(resolve(c.href)) + '"' + ext(c.href) + '>' + esc(c.label) + '</a></li>';
             }).join('') + '</ul>' : '';
-            return '<li' + (l.children ? ' class="has-sub"' : '') + '><a href="' + esc(resolve(l.href)) + '">' + esc(l.label) + '</a>' + sub + '</li>';
+            return '<li' + (l.children ? ' class="has-sub"' : '') + '><a href="' + esc(resolve(l.href)) + '"' + ext(l.href) + '>' + esc(l.label) + '</a>' + sub + '</li>';
           }).join('') +
           '</ul></div>';
       }).join('') +

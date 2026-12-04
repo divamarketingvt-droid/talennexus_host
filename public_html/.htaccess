@@ -34,6 +34,8 @@ RedirectMatch 301 "^/services/Technology hiring(\.html)?$"            /it
 RedirectMatch 301 "^/workforce_solutions(\.html)?/?$"                /#industries
 # Technology Hiring was merged into the IT page (white-collar + blue-collar IT jobs)
 RedirectMatch 301 "^/technology-hiring(\.html)?/?$"                  /it
+# Payroll page was renamed: /payroll -> /payroll-outsourcing-services
+RedirectMatch 301 "^/(services/)?payroll(\.html)?/?$"                 /payroll-outsourcing-services
 RedirectMatch 301 "^/services/self skill(\.html)?$"                   /soft-skill
 # Self Skill Training was renamed Soft Skill Training
 RedirectMatch 301 "^/self-skill(\.html)?/?$"                         /soft-skill

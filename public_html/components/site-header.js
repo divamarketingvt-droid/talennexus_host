@@ -44,7 +44,7 @@
             { label: 'Technical Interview', icon: 'bi-laptop', href: 'technical-interview' },
             { label: 'Psychometric Assessment', icon: 'bi-clipboard-data', href: 'psychometric-assessment' },
             { label: 'Exit Interview', icon: 'bi-door-open', href: 'exit-interview' },
-            { label: 'Payroll Services', icon: 'bi-graph-up', href: 'payroll' }
+            { label: 'Payroll Services', icon: 'bi-graph-up', href: 'payroll-outsourcing-services' }
           ]
         },
         {

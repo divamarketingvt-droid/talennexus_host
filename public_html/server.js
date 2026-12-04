@@ -391,6 +391,7 @@ const REDIRECTS = [
   [/^\/workforce_solutions(\.html)?\/?$/, '/#industries'],
   // Technology Hiring was merged into the IT page (white-collar + blue-collar IT jobs)
   [/^\/technology-hiring(\.html)?\/?$/, '/it'],
+  [/^\/(services\/)?payroll(\.html)?\/?$/, '/payroll-outsourcing-services'],
   [/^\/services\/self skill(\.html)?$/, '/soft-skill'],
   // Self Skill Training was renamed Soft Skill Training
   [/^\/self-skill(\.html)?\/?$/, '/soft-skill'],

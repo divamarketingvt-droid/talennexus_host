@@ -1363,15 +1363,15 @@
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <!-- Site components (header & footer) -->
 <script src="components/site-header.js?v=20261202"></script>
-<script src="components/site-footer.js?v=20261202"></script>
+<script src="components/site-footer.js?v=20261202b"></script>
 <script src="components/site-call.js?v=20261202"></script>
 <script src="components/site-contact.js?v=20261118"></script>
-<link rel="canonical" href="https://talennexus.com/payroll">
+<link rel="canonical" href="https://talennexus.com/payroll-outsourcing-services">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Talennexus">
 <meta property="og:title" content="Payroll Services in India | PF, ESI &amp; TDS | Talennexus">
 <meta property="og:description" content="Outsourced payroll for Indian businesses — salary processing, PF, ESI, PT and TDS compliance, online payslips, Form 16, leave tracking and on-time salaries.">
-<meta property="og:url" content="https://talennexus.com/payroll">
+<meta property="og:url" content="https://talennexus.com/payroll-outsourcing-services">
 <meta property="og:image" content="https://talennexus.com/assets/talennexus-og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Payroll Services in India | PF, ESI &amp; TDS | Talennexus">
@@ -1386,7 +1386,7 @@
       "name": "Payroll Services",
       "serviceType": "Payroll outsourcing",
       "description": "Outsourced payroll for Indian businesses — salary processing, PF, ESI, PT and TDS compliance, online payslips, Form 16, leave tracking and on-time salaries.",
-      "url": "https://talennexus.com/payroll",
+      "url": "https://talennexus.com/payroll-outsourcing-services",
       "provider": {
         "@id": "https://talennexus.com/#organization"
       },
@@ -1408,7 +1408,7 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Payroll Services",
-          "item": "https://talennexus.com/payroll"
+          "item": "https://talennexus.com/payroll-outsourcing-services"
         }
       ]
     },
@@ -1458,7 +1458,7 @@
                     <h1>Payroll Done Right. <span>Every Time.</span></h1>
                     <p>Accurate and timely compensation is foundational to employee satisfaction and legal compliance. Talennexus takes the complexity out of payroll management so companies can focus on their core business.</p>
                     <div class="d-flex gap-3 flex-wrap justify-content-lg-start justify-content-center">
-                        <a href="#contact" class="btn btn-hero-fill">Request a Demo</a>
+                        <a href="#contact-form" class="btn btn-hero-fill">Request a Demo</a>
                         <a href="#services" class="btn btn-hero-outline">Explore Services</a>
                     </div>
                 </div>
@@ -1935,52 +1935,6 @@
 
 
 
-    <!-- ==================== CTA ==================== -->
-    <section id="contact" class="cta-section">
-        <div class="container">
-            <div class="cta-box">
-                <div class="cta-circle c1"></div>
-                <div class="cta-circle c2"></div>
-                <div class="row align-items-center">
-                    <div class="col-lg-5 mb-4 mb-lg-0 text-lg-start text-center" style="position:relative; z-index:2;">
-                        <h2 style="color: var(--primary-color); font-size: 2.4rem; margin-bottom: 16px;">Ready to Simplify Your Payroll?</h2>
-                        <p class="text-muted">Get a free payroll audit and see how much time and money you're leaving on the table with your current process.</p>
-                    </div>
-                    <div class="col-lg-6 offset-lg-1" style="position:relative; z-index:2;">
-                        <form id="ctaForm">
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <input type="text" class="form-control form-control-custom" placeholder="Full Name" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="email" class="form-control form-control-custom" placeholder="Work Email" required>
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="tel" class="form-control form-control-custom" placeholder="Phone Number">
-                                </div>
-                                <div class="col-md-6">
-                                    <input type="text" class="form-control form-control-custom" placeholder="Company Name">
-                                </div>
-                                <div class="col-12">
-                                    <select class="form-control form-control-custom">
-                                        <option value="" disabled selected>Employee Count</option>
-                                        <option>50 – 200</option>
-                                        <option>200 – 500</option>
-                                        <option>500 – 2,000</option>
-                                        <option>2,000 – 10,000</option>
-                                        <option>10,000+</option>
-                                    </select>
-                                </div>
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-submit">Request Free Payroll Audit <i class="bi bi-arrow-right ms-2"></i></button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
     <!-- ==================== FOOTER ==================== -->
     <!-- Contact form (Business / Individual → Zoho) -->
     <site-contact id="contact-form"></site-contact>
@@ -2037,6 +1991,37 @@
                         </div>
                     </div>
                 </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== PAYROLL BY CITY (links to city pages) ==================== -->
+    <style>
+        .payroll-cities { padding: 80px 0; background: var(--bg-light); }
+        .payroll-cities .pc-eyebrow { font-family: 'Poppins', sans-serif; font-size: .8rem; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--primary-accent); }
+        .payroll-cities h2 { font-family: 'Poppins', sans-serif; font-weight: 700; color: var(--primary-color); font-size: clamp(1.8rem, 3.4vw, 2.5rem); margin: 10px 0 12px; }
+        .payroll-cities .pc-intro { color: var(--text-gray); max-width: 680px; margin-bottom: 34px; }
+        .pc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+        .pc-grid a { display: flex; align-items: center; gap: 14px; padding: 20px 22px; background: var(--white); border: 1px solid #d9e5f2; border-radius: var(--border-radius); text-decoration: none; color: var(--primary-color); font-family: 'Poppins', sans-serif; font-weight: 600; transition: var(--transition); }
+        .pc-grid a:hover { border-color: var(--primary-accent); box-shadow: var(--shadow-md); transform: translateY(-3px); }
+        .pc-grid a .pc-ic { width: 44px; height: 44px; border-radius: 12px; background: var(--bg-subtle); color: var(--primary-accent); display: inline-flex; align-items: center; justify-content: center; font-size: 1.2rem; flex-shrink: 0; }
+        .pc-grid a small { display: block; font-family: 'Inter', sans-serif; font-weight: 500; font-size: .82rem; color: var(--text-gray); }
+        .pc-grid a .bi-arrow-right { margin-left: auto; color: var(--primary-accent); }
+        @media (max-width: 991.98px) { .pc-grid { grid-template-columns: 1fr 1fr; } }
+        @media (max-width: 575.98px) { .pc-grid { grid-template-columns: 1fr; } }
+    </style>
+    <section class="payroll-cities" id="payroll-by-city">
+        <div class="container">
+            <span class="pc-eyebrow">Payroll by city</span>
+            <h2>Payroll Outsourcing Services Across India</h2>
+            <p class="pc-intro">We run payroll for teams in every major city, with each state's Professional Tax and Labour Welfare Fund rules applied. Choose your city:</p>
+            <div class="pc-grid">
+                <a href="payroll-outsourcing-services-in-chennai"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Chennai<small>Tamil Nadu · Head Office</small></span><i class="bi bi-arrow-right"></i></a>
+                <a href="payroll-outsourcing-services-in-bangalore"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Bangalore<small>Karnataka</small></span><i class="bi bi-arrow-right"></i></a>
+                <a href="payroll-outsourcing-services-in-mumbai"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Mumbai<small>Maharashtra</small></span><i class="bi bi-arrow-right"></i></a>
+                <a href="payroll-outsourcing-services-in-pune"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Pune<small>Maharashtra</small></span><i class="bi bi-arrow-right"></i></a>
+                <a href="payroll-outsourcing-services-in-hyderabad"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Hyderabad<small>Telangana</small></span><i class="bi bi-arrow-right"></i></a>
+                <a href="payroll-outsourcing-services-in-kochi"><span class="pc-ic"><i class="bi bi-geo-alt-fill"></i></span><span>Payroll Services in Kochi<small>Kerala</small></span><i class="bi bi-arrow-right"></i></a>
             </div>
         </div>
     </section>
@@ -2145,21 +2130,6 @@
         const metricsSection = document.querySelector('.metrics-section');
         if (metricsSection) metricObserver.observe(metricsSection);
 
-        // Form submission feedback
-        document.getElementById('ctaForm').addEventListener('submit', function (e) {
-            e.preventDefault();
-            const btn = this.querySelector('.btn-submit');
-            const originalText = btn.innerHTML;
-            btn.innerHTML = '<i class="bi bi-check-circle me-2"></i> Request Submitted!';
-            btn.style.background = '#27ae60';
-            btn.disabled = true;
-            setTimeout(() => {
-                btn.innerHTML = originalText;
-                btn.style.background = '';
-                btn.disabled = false;
-                this.reset();
-            }, 3000);
-        });
     </script>
 </body>
 </html>
