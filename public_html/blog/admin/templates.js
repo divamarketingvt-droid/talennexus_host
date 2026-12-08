@@ -19,7 +19,7 @@
     defaultImage: '/assets/talennexus-og.png',
     locale: 'en_IN',
     lang: 'en-IN',
-    version: '20261202b'                      // cache-buster for blog.css / components
+    version: '20261207d'                      // cache-buster for blog.css / components
   };
 
   var RESERVED = ['index', 'admin', 'images', 'posts', 'sitemap', 'blog'];

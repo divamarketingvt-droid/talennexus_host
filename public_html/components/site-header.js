@@ -23,6 +23,44 @@
 
   /* ------------------------------ DATA ------------------------------ */
   var LOGO = { src: 'assets/tl-logo.svg', alt: 'Talennexus' };
+
+  /* ===== Page preloader =====
+     A white screen with the logo and a spinner, shown while each page loads.
+     It fades out as soon as the page has finished loading (or after 4 seconds
+     at most, so a slow image never keeps visitors waiting). */
+  (function () {
+    if (window.__tnPreloader) return;
+    window.__tnPreloader = true;
+    var style = document.createElement('style');
+    style.id = 'site-preloader-styles';
+    style.textContent =
+      '#site-preloader{position:fixed;inset:0;z-index:100000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;background:#fff;transition:opacity .45s ease,visibility .45s ease}' +
+      '#site-preloader.done{opacity:0;visibility:hidden}' +
+      '#site-preloader img{width:170px;height:auto;animation:sitePreBreath 1.6s ease-in-out infinite}' +
+      '#site-preloader .sp-spin{width:38px;height:38px;border-radius:50%;border:3px solid rgba(74,144,217,.2);border-top-color:#1e3a5f;animation:sitePreSpin .8s linear infinite}' +
+      '@keyframes sitePreSpin{to{transform:rotate(360deg)}}' +
+      '@keyframes sitePreBreath{0%,100%{opacity:1}50%{opacity:.65}}' +
+      '@media (prefers-reduced-motion:reduce){#site-preloader img,#site-preloader .sp-spin{animation:none}}' +
+      '@media print{#site-preloader{display:none}}';
+    document.head.appendChild(style);
+
+    var el = document.createElement('div');
+    el.id = 'site-preloader';
+    el.setAttribute('aria-hidden', 'true');
+    el.innerHTML = '<img src="' + new URL(LOGO.src, ROOT).href + '" alt=""><span class="sp-spin"></span>';
+    (document.body || document.documentElement).appendChild(el);
+
+    var hidden = false;
+    function hide() {
+      if (hidden) return;
+      hidden = true;
+      el.classList.add('done');
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 500);
+    }
+    if (document.readyState === 'complete') hide();
+    else window.addEventListener('load', hide);
+    setTimeout(hide, 4000);
+  })();
   // Button on the right of the menu
   var CTA = { label: 'Contact', href: 'contact' };
 
@@ -80,6 +118,15 @@
 
   /* ----------------------------- STYLES ----------------------------- */
   var CSS = `
+    /* Page badge: small pill above each page's main heading (shared by all pages) */
+    .page-badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: rgba(74, 144, 217, 0.1); color: #4a90d9;
+      border: 1px solid rgba(74, 144, 217, 0.2); border-radius: 30px;
+      padding: 6px 18px; margin-bottom: 16px;
+      font-size: 0.85rem; font-weight: 600; line-height: 1.6;
+    }
+    .page-badge i { font-size: 1em; }
     site-header {
       display: block;
       --primary-color: #1e3a5f;

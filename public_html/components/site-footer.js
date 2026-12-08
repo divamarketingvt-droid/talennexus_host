@@ -52,7 +52,7 @@
               { label: 'Tech Training on Demand', href: 'techtraining' }
             ]
           },
-          { label: 'Virtual HR', href: 'organization-development' }
+          { label: 'Virtual HR', href: 'organization-development', heading: true }
         ]
       },
       {
@@ -332,7 +332,7 @@
             var sub = l.children ? '<ul class="footer-sublinks">' + l.children.map(function (c) {
               return '<li><a href="' + esc(resolve(c.href)) + '"' + ext(c.href) + '>' + esc(c.label) + '</a></li>';
             }).join('') + '</ul>' : '';
-            return '<li' + (l.children ? ' class="has-sub"' : '') + '><a href="' + esc(resolve(l.href)) + '"' + ext(l.href) + '>' + esc(l.label) + '</a>' + sub + '</li>';
+            return '<li' + ((l.children || l.heading) ? ' class="has-sub"' : '') + '><a href="' + esc(resolve(l.href)) + '"' + ext(l.href) + '>' + esc(l.label) + '</a>' + sub + '</li>';
           }).join('') +
           '</ul></div>';
       }).join('') +
