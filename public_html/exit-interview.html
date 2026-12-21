@@ -264,7 +264,6 @@
 
         /* ===== WHY / BENEFITS ===== */
         .benefits-section { background: var(--white); position: relative; }
-        .benefits-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-primary); }
         .benefit-card { background: var(--white); border-radius: var(--border-radius); padding: 35px 28px; box-shadow: var(--shadow-sm); transition: var(--transition); height: 100%; border: 1px solid transparent; position: relative; overflow: hidden; text-align: center; }
         .benefit-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 4px; background: var(--gradient-primary); transform: scaleX(0); transition: transform 0.4s ease; transform-origin: left; }
         .benefit-card:hover::before { transform: scaleX(1); }
@@ -302,7 +301,12 @@
         .feature-list li i { color: var(--primary-accent); font-size: 0.85rem; }
 
         /* ===== INSIGHTS / DASHBOARD ===== */
-        .insights-section { background: var(--secondary-color); color: var(--white); position: relative; overflow: hidden; }
+        .insights-section { background: var(--secondary-color); color: var(--white); position: relative; overflow: hidden; overflow: clip; }
+        /* Large screens: the sample dashboard follows the scroll, from the start to the end of this section */
+        @media (min-width: 992px) {
+            .insights-section .dash-col { align-self: stretch; }
+            .insights-section .insights-dashboard { position: sticky; top: 120px; }
+        }
         .insights-section::before { content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.05'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E"); }
         .insights-section h2 { color: var(--white); }
         .insights-section .section-title p { color: rgba(255,255,255,0.7); }
@@ -808,7 +812,7 @@
                         <h1>Turn Every Exit into <span>Actionable Insight</span></h1>
                         <p>Professional, confidential exit interviews that uncover the real reasons people leave — so you can fix what matters, reduce attrition, and strengthen your culture.</p>
                         <div class="hero-buttons">
-                            <a href="#contact" class="btn-primary-custom">Schedule Exit Interviews <i class="bi bi-arrow-right"></i></a>
+                            <a href="#contact-form" class="btn-primary-custom">Schedule Exit Interviews <i class="bi bi-arrow-right"></i></a>
                             <a href="#process" class="btn-outline-custom">See Our Process <i class="bi bi-list-check"></i></a>
                         </div>
                         <div class="hero-mobile-stats">
@@ -1051,7 +1055,7 @@
                         <p>Clean quarterly summaries ready for leadership and board presentations.</p>
                     </div>
                 </div>
-                <div class="col-lg-7 animate-on-scroll delay-2">
+                <div class="col-lg-7 dash-col animate-on-scroll delay-2">
                     <div class="insights-dashboard">
                         <div class="dashboard-header">
                             <div class="dashboard-dot dot-red"></div>
@@ -1130,7 +1134,7 @@
                             <li><i class="bi bi-check-circle-fill"></i> Standard questionnaire</li>
                             <li><i class="bi bi-check-circle-fill"></i> Email delivery of insights</li>
                         </ul>
-                        <a href="#contact" class="btn-outline-custom" style="width:100%;justify-content:center;">Get Started</a>
+                        <a href="#contact-form" class="btn-outline-custom" style="width:100%;justify-content:center;">Get Started</a>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 animate-on-scroll delay-2">
@@ -1145,7 +1149,7 @@
                             <li><i class="bi bi-check-circle-fill"></i> Dashboard access</li>
                             <li><i class="bi bi-check-circle-fill"></i> Priority scheduling</li>
                         </ul>
-                        <a href="#contact" class="btn-primary-custom" style="width:100%;justify-content:center;">Start Program</a>
+                        <a href="#contact-form" class="btn-primary-custom" style="width:100%;justify-content:center;">Start Program</a>
                     </div>
                 </div>
                 <div class="col-lg-4 col-md-6 animate-on-scroll delay-3">
@@ -1160,7 +1164,7 @@
                             <li><i class="bi bi-check-circle-fill"></i> Multi-location support</li>
                             <li><i class="bi bi-check-circle-fill"></i> Quarterly business reviews</li>
                         </ul>
-                        <a href="#contact" class="btn-outline-custom" style="width:100%;justify-content:center;">Talk to Us</a>
+                        <a href="#contact-form" class="btn-outline-custom" style="width:100%;justify-content:center;">Talk to Us</a>
                     </div>
                 </div>
             </div>
@@ -1178,7 +1182,7 @@
                         <h2>Stop Guessing Why People Leave</h2>
                         <p>Start capturing honest exit insights and turn them into retention wins. Let’s set up your first interviews or a full managed program.</p>
                         <div style="display:flex;gap:15px;flex-wrap:wrap;">
-                            <a href="#contact" class="btn-white">Book a Demo <i class="bi bi-arrow-right"></i></a>
+                            <a href="#contact-form" class="btn-white">Book a Demo <i class="bi bi-arrow-right"></i></a>
                             <a href="#process" class="btn-ghost">View Process <i class="bi bi-play-circle"></i></a>
                         </div>
                     </div>
@@ -1191,6 +1195,7 @@
     </section>
 
     <!-- ===== CONTACT SECTION ===== -->
+    <!-- "Tell Us About Your Exit Interview Needs" section is hidden. To show it again, delete this line and the "END hidden section" line below.
     <section class="contact-section section-padding" id="contact">
         <div class="container">
             <div class="section-title animate-on-scroll">
@@ -1305,6 +1310,7 @@
             </div>
         </div>
     </section>
+    END hidden section -->
 
     <!-- ==================== FOOTER (EXACT SAME AS TECHNOLOGY HIRING PAGE) ==================== -->
     <!-- Contact form (Business / Individual → Zoho) -->
@@ -1453,7 +1459,7 @@
         }
 
         // ===== Form submission =====
-        document.getElementById('exitInterviewForm').addEventListener('submit', function(e) {
+        document.getElementById('exitInterviewForm')?.addEventListener('submit', function(e) {
             e.preventDefault();
             showToast('Request submitted successfully! We will contact you shortly.');
             this.reset();

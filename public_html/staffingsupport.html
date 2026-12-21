@@ -1301,7 +1301,7 @@
                     <h1>Agile Workforce. <span>On Demand.</span></h1>
                     <p>Scaling a workforce to meet seasonal demands, project-based requirements, or unexpected market shifts can be challenging. Talennexus provides agile staffing support tailored to these fluctuating needs.</p>
                     <div class="d-flex gap-3 flex-wrap justify-content-lg-start justify-content-center">
-                        <a href="#contact" class="btn btn-hero-fill">Staff Your Team</a>
+                        <a href="#contact-form" class="btn btn-hero-fill">Staff Your Team</a>
                         <a href="#services" class="btn btn-hero-outline">Explore Solutions</a>
                     </div>
                 </div>
@@ -1548,6 +1548,7 @@
     <!-- ==================== TESTIMONIALS ==================== 
 -->
     <!-- ==================== CTA ==================== -->
+    <!-- "Ready to Staff Your Team?" form is hidden. To show it again, delete this line and the "END hidden form" line below.
     <section id="contact" class="cta-section">
         <div class="container">
             <div class="cta-box">
@@ -1578,6 +1579,7 @@
             </div>
         </div>
     </section>
+    END hidden form -->
 
    <!-- ==================== FOOTER ==================== -->
     <!-- Contact form (Business / Individual → Zoho) -->
@@ -1683,7 +1685,7 @@
         });
 
         // CTA Form submission with toast
-        document.getElementById('ctaForm').addEventListener('submit', function(e) {
+        document.getElementById('ctaForm')?.addEventListener('submit', function(e) {
             e.preventDefault();
             const toast = document.getElementById('toast');
             toast.classList.add('show');
