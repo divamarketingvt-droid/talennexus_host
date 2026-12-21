@@ -108,7 +108,7 @@ h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; font-weight: 700; color
 .pos li span:last-child:not(:first-child) { white-space: nowrap; color: var(--c); }
 .card .pos li { opacity: 0; transform: translateY(18px); transition: opacity .45s ease, transform .45s ease; transition-delay: calc(var(--k) * .16s + .25s); }
 .job.on .card .pos li { opacity: 1; transform: none; }
-.card .about { white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; color: var(--text); margin: 0 0 20px; }
+.card .about { white-space: pre-line; overflow-wrap: anywhere; display: -webkit-box; -webkit-box-orient: vertical;  : 6; overflow: hidden; color: var(--text); margin: 0 0 20px; }
 .btn-go { border: 0; background: var(--c); color: #fff; font-weight: 600; padding: 13px 26px; border-radius: 50px; display: inline-flex; gap: 9px; align-items: center; transition: transform .25s ease; }
 .btn-go:hover { transform: translateY(-2px); } .btn-go:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 .job-meta { list-style: none; padding: 0; margin: 10px 0 16px; color: var(--text); font-size: .95rem; display: grid; gap: 4px; }
@@ -135,6 +135,10 @@ h1, h2, h3, h4, h5 { font-family: 'Poppins', sans-serif; font-weight: 700; color
   .job .card, .job:nth-child(even) .card { transform: translateY(30px); padding: 22px 18px 24px; } .job.on .card { transform: none; }
   .shot { padding: 20px 0; } .shot img { width: min(370px, 96%); }
 }
+
+/* hero content */
+.points { list-style: none; padding: 0; margin: 0 0 26px; display: grid; gap: 9px; }
+.points li { display: flex; gap: 10px; color: var(--ink); font-weight: 500; } .points i { color: var(--accent-dark); }
 
 /* Popup */
 .pop { width: min(1060px, calc(100vw - 32px)); max-width: none; max-height: calc(100dvh - 32px); padding: 0; border: 0; border-radius: 24px; overflow: hidden; color: var(--ink); box-shadow: 0 40px 90px rgba(8,25,48,.45); }
@@ -193,7 +197,16 @@ html.pop-open { overflow: hidden; }
       <div class="col-lg-6">
         <span class="page-badge"><i class="bi bi-calendar2-check"></i> Daily Job Updates</span>
         <h1>Latest <span>Job Openings</span></h1>
-        <p class="lead mb-0">Scroll to go through the jobs one by one, newest first. Open any job to apply directly.</p>
+        <p class="lead">Find new jobs from Talennexus in one place. We hire for office, technical and field work across India, for freshers and experienced people.</p>
+        <ul class="points">
+          <li><i class="bi bi-check-circle-fill"></i> Jobs in IT, healthcare, banking, retail and telecom</li>
+          <li><i class="bi bi-check-circle-fill"></i> Free for job seekers</li>
+          <li><i class="bi bi-check-circle-fill"></i> Open a job to see the details and apply directly</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-3">
+          <a class="btn-fill" href="#jobs">View latest jobs <i class="bi bi-arrow-down"></i></a>
+          <a class="btn-line" href="https://verifitech.zohorecruit.in/jobs/Careers" target="_blank" rel="noopener">Search all jobs <i class="bi bi-arrow-right"></i></a>
+        </div>
       </div>
       <div class="col-lg-6 d-none d-lg-block"><nav class="mini" id="mini" aria-label="Newest jobs"></nav></div>
     </div>
