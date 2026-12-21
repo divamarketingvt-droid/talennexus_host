@@ -112,7 +112,14 @@
         { label: 'FMCG', sub: 'Fast Moving Goods, Manufacturing & Supply Chain', icon: 'bi-box-seam-fill', href: './#industries-FMCG' }
       ]
     },
-    { label: 'Find a Job?', href: 'https://verifitech.zohorecruit.in/jobs/Careers', external: true }
+    {
+      label: 'Career',
+      children: [
+        { label: 'Find a Job', icon: 'bi-search', href: 'https://verifitech.zohorecruit.in/jobs/Careers', external: true },
+        // Jobs on this page are added in /blog/admin/jobs
+        { label: 'Daily Job Updates', icon: 'bi-calendar2-check', href: 'daily-jobs' }
+      ]
+    }
     // Contact is shown as the button on the right (see CTA above)
   ];
 
@@ -854,7 +861,8 @@ site-header .navbar .btn-primary-custom.is-current { box-shadow: 0 0 0 3px #ffff
         '<div class="industry-label"><span>' + esc(child.label) + '</span><span>' + esc(child.sub) + '</span></div></a></li>' +
         (child.dividerAfter ? '<li><div class="dropdown-divider-custom"></div></li>' : '');
     }
-    return '<li><a class="dropdown-item' + a + '" href="' + esc(resolve(child.href)) + '">' + icon(child.icon) + esc(child.label) + '</a></li>';
+    var target = child.external ? ' target="_blank" rel="noopener"' : '';
+    return '<li><a class="dropdown-item' + a + '" href="' + esc(resolve(child.href)) + '"' + target + '>' + icon(child.icon) + esc(child.label) + '</a></li>';
   }
 
   function renderItem(item) {

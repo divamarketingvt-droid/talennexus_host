@@ -55,12 +55,15 @@
     this.innerHTML = '<i class="bi bi-eye' + (show ? '-slash' : '') + '"></i>';
   });
 
+  // Where to go after login: the blog editor, or the daily jobs page (?next=jobs)
+  var NEXT = new URLSearchParams(location.search).get('next') === 'jobs' ? 'jobs' : 'editor';
+
   function fail(msg) { err.textContent = msg; err.classList.add('show'); btn.disabled = false; }
 
   // Already logged in? Go straight to the editor.
   fetch('/api/blog/status', { credentials: 'same-origin' })
     .then(function (r) { return r.json(); })
-    .then(function (d) { if (d.loggedIn) location.replace('editor'); })
+    .then(function (d) { if (d.loggedIn) location.replace(NEXT); })
     .catch(function () { /* shown on submit */ });
 
   form.addEventListener('submit', function (e) {
@@ -75,7 +78,7 @@
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ user: u, pass: p })
     }).then(function (r) { return r.json(); }).then(function (d) {
-      if (d.ok) location.replace('editor');
+      if (d.ok) location.replace(NEXT);
       else { pass.value = ''; fail(d.error || 'Login failed.'); }
     }).catch(function () { fail('Cannot reach the server. Is the Node.js app running?'); });
   });

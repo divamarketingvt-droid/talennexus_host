@@ -59,7 +59,13 @@
         title: 'Company',
         links: [
           { label: 'About Us', href: 'about-us' },
-          { label: 'Careers', href: 'https://verifitech.zohorecruit.in/jobs/Careers' },   // Zoho Recruit job board (opens in a new tab)
+          {
+            label: 'Career', href: 'daily-jobs',
+            children: [
+              { label: 'Find a Job', href: 'https://verifitech.zohorecruit.in/jobs/Careers' },   // Zoho Recruit job board (opens in a new tab)
+              { label: 'Daily Job Updates', href: 'daily-jobs' }
+            ]
+          },
           { label: 'Case Studies', href: 'case-studies' },
           { label: 'Blog', href: 'blog/' },
           { label: 'Contact', href: 'contact' }

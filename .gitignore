@@ -5,6 +5,9 @@ node_modules/
 public_html/blog/data/admin.json
 public_html/blog/data/.secret
 
+# Daily job posts - added on the live site, so an upload from GitHub must not replace them
+public_html/blog/data/jobs.json
+
 # Build output (re-create the upload zip when needed)
 talennexus-hostinger.zip
 *.zip

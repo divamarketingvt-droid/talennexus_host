@@ -7,6 +7,7 @@
        blog/data/posts.json   all posts, drafts included
        blog/data/admin.json   admin login (password stored as a hash)
        blog/images/           uploaded images
+       blog/data/jobs.json    daily job posts (page: /daily-jobs, admin: /blog/admin/jobs)
    • Saving a post writes the static, SEO-ready pages into blog/
    Start:  npm install  →  npm start   (http://localhost:3000)
    ===================================================================== */
@@ -265,6 +266,103 @@ api.post('/password', express.json({ limit: '10kb' }), async (req, res) => {
   const s = req.admin;
   setSession(req, res, { user: u, csrf: s.csrf, exp: Date.now() + SESSION_HOURS * 3600000 });
   res.json({ ok: true });
+});
+
+/* ---------- Daily job posts (blog/data/jobs.json) ---------- */
+const JOBS_FILE = path.join(DATA, 'jobs.json');
+// First jobs, uploaded with the website. Used only until the first change in the admin creates jobs.json.
+const JOBS_STARTER = path.join(DATA, 'jobs-starter.json');
+const JOB_TYPES = ['Full-time', 'Part-time', 'Contract', 'Internship', 'Walk-in', 'Work from home'];
+// Work area = badge, shape and shade of blue of the job on /daily-jobs
+const JOB_AREAS = ['General', 'Finance', 'Logistics', 'Manufacturing', 'Technology', 'Healthcare', 'Sales'];
+const todayIndia = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Kolkata' }).format(new Date());   // YYYY-MM-DD
+const isDate = (s) => /^\d{4}-\d{2}-\d{2}$/.test(s) && !isNaN(Date.parse(s));
+
+// An unreadable file is an error, never "no jobs" - otherwise the next save would wipe every job
+async function loadJobs() {
+  for (const file of [JOBS_FILE, JOBS_STARTER]) {
+    try { return JSON.parse(await fsp.readFile(file, 'utf8')); } catch (e) { if (e.code !== 'ENOENT') throw e; }
+  }
+  return [];
+}
+// Changes run one after another, so two saves at the same time cannot lose a job
+let jobsQueue = Promise.resolve();
+function changeJobs(fn) {
+  const run = jobsQueue.then(async () => {
+    const jobs = fn(await loadJobs());
+    await writeJson(JOBS_FILE, jobs);
+    return jobs;
+  });
+  jobsQueue = run.catch(() => {});
+  return run;
+}
+function jobsError(res, e) { console.error(e); fail(res, 500, 'Could not read or save the jobs file.'); }
+
+api.get('/jobs', async (req, res) => {
+  try { res.json({ ok: true, jobs: await loadJobs(), types: JOB_TYPES, areas: JOB_AREAS, today: todayIndia() }); } catch (e) { jobsError(res, e); }
+});
+
+// Add a job (no id) or update one (with id)
+api.post('/jobs', express.json({ limit: '100kb' }), async (req, res) => {
+  const b = req.body || {};
+  const text = (v, max) => String(v == null ? '' : v).replace(/\s+/g, ' ').trim().slice(0, max);
+  const job = {
+    id: String(b.id || ''),
+    title: text(b.title, 120),
+    company: text(b.company, 120),
+    location: text(b.location, 120),
+    type: JOB_TYPES.includes(b.type) ? b.type : '',
+    area: JOB_AREAS.includes(b.area) ? b.area : JOB_AREAS[0],
+    // One position per line:  Manager – SAP TM | 8–12 years
+    positions: String(b.positions || '').split('\n').map((l) => text(l, 160)).filter(Boolean).slice(0, 12).join('\n'),
+    experience: text(b.experience, 60),
+    salary: text(b.salary, 60),
+    description: String(b.description || '').replace(/\r/g, '').trim().slice(0, 8000),
+    apply: text(b.apply, 500),
+    whatsapp: String(b.whatsapp || '').replace(/[\s()+-]/g, '').replace(/^0+/, ''),
+    image: String(b.image || ''),
+    date: String(b.date || '') || todayIndia(),
+    closes: String(b.closes || ''),
+    status: b.status === 'draft' ? 'draft' : 'published'
+  };
+  if (!job.title || !job.location) return fail(res, 400, 'Job title and location are required.');
+  if (!job.description && !job.image && !job.positions) return fail(res, 400, 'Add positions, a job description or a poster image.');
+  if (!isDate(job.date) || (job.closes && !isDate(job.closes))) return fail(res, 400, 'Please check the dates.');
+  if (job.closes && job.closes < job.date) return fail(res, 400, 'The closing date is before the posting date.');
+  if (job.apply && !/^https?:\/\/[^\s]+$/i.test(job.apply) && !/^[^\s@?&]+@[^\s@?&]+\.[^\s@?&]+$/.test(job.apply)) {
+    return fail(res, 400, 'Apply must be an email address or a link starting with https://');
+  }
+  if (/^\d{10}$/.test(job.whatsapp)) job.whatsapp = '91' + job.whatsapp;      // Indian number without the country code
+  if (job.whatsapp && !/^\d{11,15}$/.test(job.whatsapp)) return fail(res, 400, 'Please check the WhatsApp number.');
+  if (job.image && !/^images\/[a-z0-9-]+\.(jpg|png|webp|gif)$/.test(job.image)) return fail(res, 400, 'Invalid image.');
+  try {
+    let missing = false;
+    const jobs = await changeJobs((list) => {
+      if (!job.id) { job.id = crypto.randomBytes(6).toString('hex'); return [job, ...list]; }
+      missing = !list.some((j) => j.id === job.id);
+      return list.map((j) => (j.id === job.id ? job : j));
+    });
+    if (missing) return fail(res, 404, 'This job was already deleted.');
+    res.json({ ok: true, jobs });
+  } catch (e) { jobsError(res, e); }
+});
+
+api.post('/jobs/delete', express.json({ limit: '10kb' }), async (req, res) => {
+  const id = String((req.body || {}).id || '');
+  try { res.json({ ok: true, jobs: await changeJobs((list) => list.filter((j) => j.id !== id)) }); } catch (e) { jobsError(res, e); }
+});
+
+// Public list for /daily-jobs: only published jobs that are open today
+app.get('/daily-jobs.json', async (req, res) => {
+  res.set('Cache-Control', 'no-cache');
+  try {
+    const today = todayIndia();
+    const jobs = (await loadJobs())
+      .filter((j) => j.status === 'published' && j.date <= today && (!j.closes || j.closes >= today))
+      .sort((a, b) => b.date.localeCompare(a.date))      // newest first
+      .map(({ status, ...j }) => j);
+    res.json({ today, jobs });
+  } catch (e) { console.error(e); res.status(500).json({ error: 'Jobs are not available.' }); }
 });
 
 /* ---------- SEO settings for robots.txt & sitemap (blog/data/seo.json) ---------- */

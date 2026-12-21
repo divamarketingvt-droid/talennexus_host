@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Jobs Admin | Talennexus</title>
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" href="../../assets/favicon.ico" sizes="any">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+<link href="admin.css?v=20261121" rel="stylesheet">
+</head>
+<body hidden>
+
+<header class="adm-top">
+  <div class="container-xl">
+    <a class="adm-brand" href="jobs"><img src="../../assets/tl-logo.png" alt="Talennexus"> Daily Jobs <small>Admin</small></a>
+    <a class="btn btn-sm btn-outline-secondary" href="editor"><i class="bi bi-journal-text"></i> Blog</a>
+    <a class="btn btn-sm btn-outline-success" href="/daily-jobs" target="_blank" rel="noopener"><i class="bi bi-globe"></i> View page</a>
+    <button class="btn btn-sm btn-outline-danger" id="btnLogout" aria-label="Log out"><i class="bi bi-box-arrow-right"></i></button>
+  </div>
+</header>
+
+<main class="adm-main">
+<div class="container-xl">
+  <div class="row g-4">
+    <div class="col-lg-5">
+      <form class="adm-card" id="jobForm">
+        <h2><i class="bi bi-briefcase"></i> <span id="formTitle">Add a job</span></h2>
+        <div class="row g-3">
+          <div class="col-12"><label class="form-label" for="title">Job title *</label>
+            <input class="form-control" id="title" maxlength="120" required placeholder="e.g. Java Developer"></div>
+          <div class="col-md-6"><label class="form-label" for="location">Location *</label>
+            <input class="form-control" id="location" maxlength="120" required placeholder="e.g. Chennai"></div>
+          <div class="col-md-6"><label class="form-label" for="company">Company</label>
+            <input class="form-control" id="company" maxlength="120"></div>
+          <div class="col-md-4"><label class="form-label" for="type">Job type</label>
+            <select class="form-select" id="type"><option value="">Not specified</option></select></div>
+          <div class="col-md-4"><label class="form-label" for="experience">Experience</label>
+            <input class="form-control" id="experience" maxlength="60" placeholder="e.g. 2–4 years"></div>
+          <div class="col-md-4"><label class="form-label" for="salary">Salary</label>
+            <input class="form-control" id="salary" maxlength="60" placeholder="e.g. ₹4–6 LPA"></div>
+          <div class="col-12"><label class="form-label" for="area">Work area</label>
+            <select class="form-select" id="area"></select>
+            <div class="form-text">Sets the badge, shape and shade of blue of this job on the website.</div></div>
+          <div class="col-12"><label class="form-label" for="positions">Open positions</label>
+            <textarea class="form-control" id="positions" rows="3" placeholder="Associate – SAP TRM | 2–4 years&#10;Manager – SAP TRM | 8–12 years"></textarea>
+            <div class="form-text">One position per line. Put <strong>|</strong> between the position and the experience.</div></div>
+          <div class="col-12"><label class="form-label" for="description">Job description</label>
+            <textarea class="form-control" id="description" rows="7" maxlength="8000"></textarea>
+            <div class="form-text">Skills and other details, shown in the popup. Start a line with • for a bullet.</div></div>
+          <div class="col-12"><label class="form-label" for="poster">Poster image</label>
+            <div class="img-pick"><img class="thumb" id="thumb" alt="Poster preview">
+              <input class="form-control form-control-sm" type="file" id="poster" accept="image/jpeg,image/png,image/webp,image/gif">
+              <button class="btn btn-sm btn-link text-danger px-0" type="button" id="btnNoImage" hidden>Remove poster</button></div></div>
+          <div class="col-12"><label class="form-label" for="apply">Apply link or email</label>
+            <input class="form-control" id="apply" maxlength="500" placeholder="https://… or name@company.com">
+            <div class="form-text">Leave empty to receive applications at connect@talennexus.com.</div></div>
+          <div class="col-12"><label class="form-label" for="whatsapp">WhatsApp number</label>
+            <input class="form-control" type="tel" id="whatsapp" maxlength="20" placeholder="e.g. 98765 43210">
+            <div class="form-text">Optional. Adds a WhatsApp button to the job.</div></div>
+          <div class="col-md-4"><label class="form-label" for="date">Posting date</label>
+            <input class="form-control" type="date" id="date" required></div>
+          <div class="col-md-4"><label class="form-label" for="closes">Closing date</label>
+            <input class="form-control" type="date" id="closes"></div>
+          <div class="col-md-4"><label class="form-label" for="status">Status</label>
+            <select class="form-select" id="status"><option value="published">Published</option><option value="draft">Draft</option></select></div>
+          <div class="col-12 form-text mt-1">After the closing date, the job is hidden automatically.</div>
+          <div class="col-12 d-flex gap-2">
+            <button class="btn btn-primary" type="submit" id="btnSave">Post job</button>
+            <button class="btn btn-outline-secondary" type="button" id="btnCancel" hidden>Cancel</button></div>
+        </div>
+      </form>
+    </div>
+    <div class="col-lg-7">
+      <div class="adm-card">
+        <h2><i class="bi bi-list-ul"></i> All jobs</h2>
+        <div class="table-responsive"><table class="table post-table mb-0">
+          <thead><tr><th>Job</th><th>Status</th><th>Posted</th><th class="text-end">Actions</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+        <p class="text-center py-4 mb-0" id="noJobs" hidden>No jobs yet. Fill in the form to add your first job.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</main>
+<div class="toast-box" id="toasts" role="status"></div>
+
+<script>
+(function () {
+  'use strict';
+  var FIELDS = ['title', 'location', 'company', 'type', 'area', 'positions', 'experience', 'salary', 'description', 'apply', 'whatsapp', 'date', 'closes', 'status'];
+  var $ = function (id) { return document.getElementById(id); };
+  var csrf = '', jobs = [], today = '', editing = '', image = '';
+
+  function toast(msg, err) {
+    var n = document.createElement('div');
+    n.className = 'toast-msg' + (err ? ' err' : ''); n.textContent = msg;
+    $('toasts').appendChild(n);
+    setTimeout(function () { n.remove(); }, err ? 7000 : 3500);
+  }
+  function api(path, data) {
+    var o = { method: data ? 'POST' : 'GET', credentials: 'same-origin', headers: { 'X-CSRF-Token': csrf } };
+    if (data) {
+      var file = data instanceof Blob;
+      o.headers['Content-Type'] = file ? data.type : 'application/json';
+      o.body = file ? data : JSON.stringify(data);
+    }
+    return fetch('/api/blog/' + path, o).then(function (r) {
+      return r.json().catch(function () { throw new Error(r.status === 413 ? 'The file is too large (max 8 MB).' : 'Server error (' + r.status + ').'); })
+        .then(function (d) {
+          if (r.status === 401) location.replace('./?next=jobs');
+          if (!d.ok) throw new Error(d.error || 'Request failed.');
+          return d;
+        });
+    });
+  }
+
+  function setImage(src) {
+    image = src;
+    $('thumb').classList.toggle('show', !!src);
+    if (src) $('thumb').src = '/blog/' + src; else $('thumb').removeAttribute('src');
+    $('btnNoImage').hidden = !src;
+    $('poster').value = '';
+  }
+  // Fill the form: an existing job to edit, or nothing for a new job
+  function fill(job) {
+    editing = job ? job.id : '';
+    var v = job || { area: 'General', date: today, status: 'published' };
+    FIELDS.forEach(function (f) { $(f).value = v[f] || ''; });
+    setImage(job ? job.image : '');
+    $('formTitle').textContent = job ? 'Edit job' : 'Add a job';
+    $('btnSave').textContent = job ? 'Save changes' : 'Post job';
+    $('btnCancel').hidden = !job;
+  }
+  function state(j) {
+    if (j.status === 'draft') return ['Draft', 'st-draft'];
+    if (j.closes && j.closes < today) return ['Closed', 'st-draft'];
+    if (j.date > today) return ['Scheduled', 'st-pending'];
+    return ['Live', 'st-published'];
+  }
+  function button(icon, label, cls, fn) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'btn btn-sm ms-1 ' + cls; b.title = label; b.setAttribute('aria-label', label);
+    b.innerHTML = '<i class="bi ' + icon + '"></i>';
+    b.addEventListener('click', fn);
+    return b;
+  }
+  function draw() {
+    $('noJobs').hidden = jobs.length > 0;
+    $('rows').replaceChildren.apply($('rows'), jobs.map(function (j) {
+      var tr = document.createElement('tr');
+      var c = [0, 1, 2, 3].map(function () { return tr.insertCell(); });
+      var t = document.createElement('div'), s = document.createElement('div'), b = document.createElement('span'), st = state(j);
+      t.className = 't-title'; t.textContent = j.title;
+      s.className = 't-slug'; s.textContent = [j.company, j.location].filter(Boolean).join(' · ');
+      c[0].append(t, s);
+      b.className = 'badge-st ' + st[1]; b.textContent = st[0]; c[1].append(b);
+      c[2].textContent = j.date; c[2].className = 'text-nowrap';
+      c[3].className = 'text-end text-nowrap';
+      c[3].append(
+        button('bi-pencil', 'Edit ' + j.title, 'btn-outline-primary', function () { fill(j); window.scrollTo({ top: 0, behavior: 'smooth' }); $('title').focus({ preventScroll: true }); }),
+        button('bi-trash', 'Delete ' + j.title, 'btn-outline-danger', function () {
+          if (!confirm('Delete "' + j.title + '"? This cannot be undone.')) return;
+          api('jobs/delete', { id: j.id }).then(function (d) {
+            jobs = d.jobs; draw(); if (editing === j.id) fill(null); toast('Job deleted.');
+          }).catch(function (e) { toast(e.message, true); });
+        }));
+      return tr;
+    }));
+  }
+
+  $('jobForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var data = { id: editing, image: image };
+    FIELDS.forEach(function (f) { data[f] = $(f).value; });
+    $('btnSave').disabled = true;
+    api('jobs', data).then(function (d) {
+      jobs = d.jobs; draw(); fill(null);
+      toast(data.status === 'draft' ? 'Draft saved.' : data.date > today ? 'Job scheduled for ' + data.date + '.' : 'Job saved.');
+    }).catch(function (x) { toast(x.message, true); }).then(function () { $('btnSave').disabled = false; });
+  });
+  $('btnCancel').addEventListener('click', function () { fill(null); });
+  $('btnNoImage').addEventListener('click', function () { setImage(''); });
+  $('poster').addEventListener('change', function () {
+    var f = this.files[0];
+    if (!f) return;
+    $('btnSave').disabled = true;   // wait for the poster before saving
+    api('upload?name=' + encodeURIComponent('job-' + f.name.replace(/\.[^.]+$/, '')), f)
+      .then(function (d) { setImage(d.src); toast('Poster uploaded.'); })
+      .catch(function (x) { $('poster').value = ''; toast(x.message, true); })
+      .then(function () { $('btnSave').disabled = false; });
+  });
+  $('btnLogout').addEventListener('click', function () { api('logout', {}).then(function () { location.replace('./?next=jobs'); }); });
+
+  api('status').then(function (s) {
+    if (!s.loggedIn) return location.replace('./?next=jobs');
+    csrf = s.csrf;
+    return api('jobs').then(function (d) {
+      jobs = d.jobs; today = d.today;
+      d.types.forEach(function (t) { $('type').appendChild(new Option(t, t)); });
+      d.areas.forEach(function (t) { $('area').appendChild(new Option(t, t)); });
+      fill(null); draw(); document.body.hidden = false;
+    });
+  }).catch(function (e) { document.body.hidden = false; $('btnSave').disabled = true; toast(e.message, true); });
+})();
+</script>
+</body>
+</html>
