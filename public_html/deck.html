@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<!-- Google Tag Manager -->
+<script src="/components/site-gtm.js?v=20261124"></script>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Company Presentation | Talennexus</title>
+<meta name="description" content="Talennexus company presentation: who we are, our services, industries, hiring process and how to work with us.">
+<!-- Shared by link only. Remove this line if Google should list the presentation. -->
+<meta name="robots" content="noindex, nofollow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Talennexus">
+<meta property="og:title" content="The Future of Workforce Solutions | Talennexus">
+<meta property="og:description" content="Recruitment, staffing, payroll, campus hiring and Virtual HR with one partner.">
+<meta property="og:url" content="https://talennexus.com/deck">
+<meta property="og:image" content="https://talennexus.com/assets/talennexus-og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/assets/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root { color-scheme: light; /* same blues as the home page "Insights & Resources" section */ --navy: #14355d; --deep: #0d2442; --accent: #4a90d9; --accent-dark: #2f6fb6; --soft: #9cc6f2; --light: #e6eef7; --paper: #f5f8fc; --ink: #14355d; --text: #4a5b70; --line: #d3e0ee; --bar: 70px; --gut: max(5vw, 20px); }
+* { box-sizing: border-box; min-width: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: #fff; color: var(--text); font: 16px/1.55 Inter, system-ui, 'Segoe UI', sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd { margin: 0; padding: 0; } ul, ol { list-style: none; }
+h1, h2, h3, .num { font-family: Poppins, system-ui, sans-serif; color: var(--ink); }
+h1 { font-weight: 800; font-size: clamp(2.3rem, 4.5vw, 4.1rem); line-height: 1.08; letter-spacing: -.025em; text-wrap: balance; }
+h2 { font-weight: 700; font-size: clamp(1.75rem, 3.1vw, 2.8rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; max-width: 22em; }
+h3 { font-weight: 600; font-size: 1.08rem; line-height: 1.3; }
+.lead { font-size: clamp(1.02rem, 1.3vw, 1.2rem); max-width: 60ch; margin-top: 14px; }
+a { color: var(--accent-dark); } button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.bar { position: fixed; inset: 0 0 auto; z-index: 20; height: var(--bar); padding: 0 24px; display: flex; align-items: center; gap: 16px; background: #fff; border-bottom: 1px solid var(--line); }
+.bar .logo { flex: none; } .bar .logo img { display: block; height: 42px; width: auto; }
+/* Outlined, see-through pills */
+.bar nav { display: flex; gap: 6px; margin-left: auto; }
+.bar nav a, .ctl { border: 1px solid rgba(74,144,217,.42); border-radius: 99px; background: rgba(74,144,217,.08); }
+.bar nav a { font-size: .82rem; font-weight: 500; color: var(--navy); text-decoration: none; padding: 7px 11px; white-space: nowrap; transition: background .2s, border-color .2s, color .2s; }
+.bar nav a:hover { background: rgba(74,144,217,.2); border-color: var(--accent); }
+.bar nav a.cur { background: var(--navy); border-color: var(--navy); color: #fff; }
+.ctl { display: flex; align-items: center; flex: none; padding: 0 4px; }
+.ctl span { min-width: 52px; text-align: center; font-size: .86rem; font-weight: 600; color: var(--ink); font-variant-numeric: tabular-nums; }
+.ctl button { width: 40px; height: 40px; border: 0; border-radius: 50%; background: none; display: grid; place-items: center; color: var(--navy); transition: background .2s; }
+.ctl button:hover { background: rgba(74,144,217,.2); }
+.ctl svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+#prog { position: absolute; left: 0; bottom: -1px; width: 100%; height: 3px; background: var(--accent); transform: scaleX(0); transform-origin: 0 50%; }
+
+.slide { position: relative; min-height: 100vh; min-height: 100svh; padding: calc(var(--bar) + clamp(26px, 5vh, 52px)) var(--gut) clamp(30px, 5vh, 54px); display: flex; flex-direction: column; justify-content: center; background: #fff; overflow: clip; }
+.stack .slide { position: sticky; }
+.slide.paper { background: var(--paper); }
+.slide.navy { background: radial-gradient(700px 360px at 100% var(--bar), rgba(74,144,217,.35) 0%, rgba(74,144,217,0) 60%), linear-gradient(150deg, var(--deep), var(--navy)); color: #dde8f6; }
+.navy h1, .navy h2, .navy h3, .navy .num { color: #fff; }
+.in { width: 100%; max-width: 1240px; margin: 0 auto; position: relative; }
+
+/* 1 Cover: the figure from the logo, drawn large */
+#cover .field { position: absolute; inset: var(--bar) 0 0 55%; background: var(--light); display: grid; place-items: center; }
+#cover .field svg { height: 68%; max-width: 70%; overflow: visible; }
+.mark { fill: var(--navy); }
+#cover .txt { width: min(50%, 620px); }
+#cover .who { font-weight: 600; color: var(--accent-dark); margin-bottom: 16px; }
+.btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 32px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 28px; border-radius: 99px; border: 2px solid var(--navy); background: var(--navy); color: #fff; font-weight: 600; text-decoration: none; transition: background .2s, color .2s, border-color .2s; }
+.btn:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+.navy .btn { background: #fff; border-color: #fff; color: var(--navy); } .navy .btn:hover { background: #d6e7fa; }
+.navy .btn.line { background: none; color: #fff; } .navy .btn.line:hover { background: #fff; color: var(--navy); }
+
+/* 2 About */
+.about { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.about dl { display: grid; gap: 30px; border-left: 4px solid var(--accent); padding-left: 28px; }
+.about dt { font: 600 1.08rem Poppins, sans-serif; color: var(--soft); margin-bottom: 6px; }
+.about dd { color: #fff; font-size: clamp(1.1rem, 1.5vw, 1.35rem); line-height: 1.45; }
+
+/* 3 Challenges */
+.prob { margin-top: clamp(20px, 4vh, 38px); }
+.prob li { display: grid; grid-template-columns: 3fr 5fr 6fr; gap: 28px; align-items: center; padding: clamp(11px, 1.9vh, 18px) 0; border-top: 1px solid var(--line); }
+.prob .fix { color: var(--ink); font-weight: 500; padding-left: 20px; border-left: 3px solid var(--accent); }
+
+/* 4 Services */
+.pils { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: clamp(28px, 4vw, 60px); margin-top: clamp(24px, 5vh, 48px); }
+.pil { border-top: 4px solid var(--accent); padding-top: 20px; }
+.pil h3 { font-size: 1.4rem; } .pil h3 a { color: inherit; text-decoration: none; } .pil h3 a:hover { color: var(--accent-dark); }
+.pil > p { margin: 8px 0 14px; }
+.pil li a { display: block; padding: 9px 0; border-bottom: 1px solid var(--line); color: var(--ink); font-weight: 500; text-decoration: none; transition: padding .2s, color .2s; }
+.pil li a:hover { padding-left: 8px; color: var(--accent-dark); }
+
+/* 5 Advantage */
+.adv { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.adv ul { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(26px, 5vh, 44px) 40px; }
+.adv h3 { font-size: 1.2rem; margin-bottom: 6px; }
+
+/* 6 and 8 Tables */
+table { width: 100%; border-collapse: collapse; margin-top: clamp(20px, 4vh, 36px); }
+th, td { text-align: left; vertical-align: middle; padding: clamp(12px, 2vh, 19px) 18px; border-bottom: 1px solid var(--line); }
+thead th:first-child { padding-left: 0; }
+thead th { font-weight: 600; font-size: .95rem; color: var(--text); }
+tbody th { font: 600 1.12rem Poppins, sans-serif; color: var(--ink); width: 21%; padding-left: 0; } tbody th a { color: inherit; text-decoration: none; } tbody th a:hover { color: var(--accent-dark); }
+.cmp .us { background: var(--navy); color: #fff; font-weight: 500; border-color: rgba(255,255,255,.18); width: 44%; padding-left: 26px; }
+.cmp thead .us { font: 700 1.15rem Poppins, sans-serif; border-radius: 16px 16px 0 0; } .cmp tbody tr:last-child .us { border-radius: 0 0 16px 16px; }
+.cmp td:last-child, .cmp thead th:last-child { padding-left: 30px; }
+.cities { margin-top: 24px; } .cities a { white-space: nowrap; }
+
+/* 7 Process */
+.steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(28px, 6vh, 56px) 0; margin-top: clamp(28px, 6vh, 56px); }
+.steps li { position: relative; padding-right: 28px; }
+.steps li::before { content: ""; position: absolute; left: 0; right: 0; top: 22px; height: 3px; background: var(--accent); transform-origin: 0 50%; }
+.steps li:last-child::before { right: 60%; background: linear-gradient(90deg, var(--accent), transparent); }
+.node { position: relative; display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; background: var(--navy); color: #fff; font: 700 1.05rem Poppins, sans-serif; margin-bottom: 16px; }
+.steps p { margin-top: 5px; font-size: .97rem; }
+
+/* 9 Tools */
+.tools { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(28px, 4vw, 60px); margin-top: clamp(28px, 6vh, 56px); }
+.tools h3 { font-size: 1.3rem; padding-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,.28); }
+.tools li { padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,.12); }
+
+/* 10 Numbers */
+.nums { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 24px; margin-top: 22px; padding-bottom: clamp(24px, 5vh, 46px); border-bottom: 1px solid var(--line); }
+.num { display: block; font-weight: 800; font-size: clamp(3.2rem, 8vw, 6.8rem); line-height: 1; letter-spacing: -.04em; color: var(--accent-dark); font-variant-numeric: tabular-nums; }
+.partner { display: grid; grid-template-columns: 5fr 7fr; gap: clamp(28px, 5vw, 76px); margin-top: clamp(24px, 5vh, 46px); }
+.partner h2 { font-size: clamp(1.5rem, 2.2vw, 2rem); } .partner ul { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 36px; }
+
+/* 11 Close */
+.close { display: grid; grid-template-columns: 7fr 5fr; gap: clamp(32px, 6vw, 90px); align-items: center; }
+.close h2 { font-size: clamp(2.1rem, 4.2vw, 3.8rem); }
+.close dl { display: grid; gap: 22px; } .close dt { color: var(--soft); font-weight: 600; } .close dd, .close dd a { color: #fff; font-size: 1.2rem; font-weight: 500; text-decoration: none; overflow-wrap: anywhere; } .close dd a:hover { text-decoration: underline; }
+
+/* Entrances: only when the script is running */
+.motion [data-in], .motion .steps li { opacity: 0; transform: translateY(24px); transition: opacity .6s ease, transform .7s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i, 0) * 80ms + 120ms); }
+.motion .seen [data-in], .motion .seen .steps li { opacity: 1; transform: none; }
+.motion .steps li::before { transform: scaleX(0); transition: transform .5s ease; transition-delay: calc(var(--i, 0) * 130ms + 300ms); } .motion .seen .steps li::before { transform: none; }
+.motion .mark > * { opacity: 0; transition: opacity .6s ease, transform .9s cubic-bezier(.2,.7,.2,1); }
+.motion .mark rect { transform: translateY(-14px); transition-delay: .4s; } .motion .mark path { transform: translateX(-12px); transition-delay: .1s; } .motion .mark path:last-child { transform: translateX(12px); }
+.motion #cover.seen .mark > * { opacity: 1; transform: none; }
+
+@media (max-width: 1420px) { .bar { gap: 10px; padding: 0 16px; } .bar nav { gap: 4px; } .bar nav a { font-size: .78rem; padding: 7px 8px; } }
+/* Tablets and phones: slide links in a second row that can be swiped */
+@media (max-width: 1240px) {
+  :root { --bar: 118px; }
+  .bar { flex-wrap: wrap; align-content: center; justify-content: space-between; gap: 6px 10px; }
+  .bar nav { order: 3; width: calc(100% + 32px); margin: 0 -16px; padding: 3px 16px; gap: 7px; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+  .bar nav::-webkit-scrollbar { display: none; }
+  .bar nav a { flex: none; font-size: .88rem; padding: 8px 14px; } .bar nav a:first-child { margin-left: auto; } .bar nav a:last-child { margin-right: auto; }
+}
+@media (max-width: 899.98px) {
+  .bar .logo img { height: 38px; } #fs { display: none; }
+  .slide { min-height: 0; padding-top: 56px; padding-bottom: 56px; }
+  #cover { padding: calc(var(--bar) + 44px) 0 0; } #cover .in { padding: 0 var(--gut); } #cover .txt { width: 100%; }
+  #cover .field { position: static; margin-top: 44px; padding: 26px 0; } #cover .field svg { height: 300px; }
+  .about, .adv, .partner, .close { grid-template-columns: 1fr; }
+  .cmp .us { padding-left: 18px; } .cmp td:last-child, .cmp thead th:last-child { padding-left: 18px; }
+  .steps { grid-template-columns: repeat(2, 1fr); } .steps li:nth-child(even)::before { right: 40%; }
+}
+@media (max-width: 699.98px) {
+  .pils, .tools { grid-template-columns: 1fr; }
+  .prob li { grid-template-columns: 1fr; gap: 6px; padding: 18px 0; } .prob .fix { margin-top: 4px; padding-left: 14px; }
+  .steps { grid-template-columns: 1fr; gap: 0; } .steps li { padding: 0 0 28px 66px; min-height: 84px; } .node { position: absolute; left: 0; top: 0; }
+  .steps li::before, .steps li:nth-child(even)::before, .steps li:last-child::before { left: 22px; right: auto; top: 0; bottom: 0; width: 3px; height: auto; transform-origin: 50% 0; } .steps li:last-child::before { display: none; }
+  .motion .steps li::before { transform: scaleY(0); }
+  thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  table, tbody, tr, tbody th, td, .cmp .us { display: block; width: auto; }
+  tr { padding: 18px 0; border-bottom: 1px solid var(--line); } tbody th, td { border: 0; padding: 0 0 8px; } .cmp td:last-child { padding: 8px 0 0; }
+  td::before { content: attr(data-l); display: block; font-size: .86rem; font-weight: 600; color: var(--accent-dark); }
+  .cmp .us, .cmp tbody tr:last-child .us { padding: 14px 16px; border-radius: 12px; } .cmp .us::before { color: var(--soft); }
+}
+/* Phone held sideways: everything in one row, to leave room for the slide */
+@media (max-width: 1240px) and (max-height: 500px) {
+  :root { --bar: 58px; } .bar { flex-wrap: nowrap; } .bar nav { order: 0; flex: 1; width: auto; margin: 0; padding: 3px 0; }
+}
+@media (max-width: 599.98px) { .adv ul, .partner ul { grid-template-columns: 1fr; } .nums { grid-template-columns: 1fr; } .btn { width: 100%; } }
+@media print { .bar { display: none; } .slide, .stack .slide { position: relative; top: 0 !important; break-after: page; } .motion * { opacity: 1 !important; transform: none !important; } * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } }
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="logo" href="/" aria-label="Talennexus home page"><img src="/assets/tl-logo.svg" width="149" height="42" alt="Talennexus"></a>
+  <nav id="nav" aria-label="Slides"></nav>
+  <div class="ctl">
+    <button id="prev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 15l6-6 6 6"/></svg></button>
+    <span id="count" aria-live="polite">1 / 11</span>
+    <button id="next" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button id="fs" type="button" aria-label="Full screen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+  </div>
+  <div id="prog"></div>
+</header>
+
+<main>
+<section class="slide" id="cover" data-t="Start">
+  <div class="in"><div class="txt">
+    <p class="who" data-in>Talennexus company presentation</p>
+    <h1 data-in>The Future of Workforce Solutions</h1>
+    <p class="lead" data-in>Recruitment, staffing, payroll, campus hiring and Virtual HR, with one strategic HR partner.</p>
+    <div class="btns" data-in><a class="btn" href="#about">Start the presentation</a></div>
+  </div></div>
+  <div class="field" aria-hidden="true"><svg viewBox="4 5 97 132"><g class="mark"><rect x="42" y="5" width="22" height="23" rx="2"/><path d="M4 35 L50.5 35 L50.5 93 L49 88 L46 74 L43 62 L40 54 L36 49.5 L27 45.5 L14 41 Z"/><path d="M54 35 L101 35 L101 37.5 L93 40.5 L84 44 L74 48 L69.5 52 L67.5 58 L65.5 70 L63.5 82 L61.5 96 L59 112 L56.5 128 L54.6 137 L54 137 Z"/></g></svg></div>
+</section>
+
+<section class="slide navy" id="about" data-t="About">
+  <div class="in about">
+    <div>
+      <h2 data-in>We work as an extension of your team</h2>
+      <p class="lead" data-in>Talennexus connects your business goals with the people you need to reach them. We don't only fill roles. We help you build, pay, train and support your whole workforce.</p>
+      <p class="lead" data-in>Our head office is in Chennai, and we hire across India.</p>
+    </div>
+    <dl>
+      <div data-in><dt>Our vision</dt><dd>To be India's most trusted workforce partner, joining ambition with opportunity through precision and integrity.</dd></div>
+      <div data-in><dt>Our mission</dt><dd>To deliver faster, smarter and more reliable talent solutions that help businesses grow.</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="slide" id="challenges" data-t="Challenges">
+  <div class="in"><h2 data-in>Six problems that slow companies down, and how we fix them</h2><ul class="prob">
+<li data-in><h3>Hiring delays</h3><p>Every day a role stays open costs you revenue.</p><p class="fix">We agree the hiring timeline with you before we start.</p></li>
+<li data-in><h3>Talent shortages</h3><p>Many people apply, but few have the right skills.</p><p class="fix">We search job boards, LinkedIn, referrals and our own network.</p></li>
+<li data-in><h3>Poor retention</h3><p>People leave early and you hire for the same role again.</p><p class="fix">We check culture fit, and replace within the agreed guarantee period.</p></li>
+<li data-in><h3>Manual HR work</h3><p>HR records in separate sheets create errors and risk.</p><p class="fix">We run leave, timesheets, payroll and filings together.</p></li>
+<li data-in><h3>Slow checks</h3><p>Late background checks hold up joining dates.</p><p class="fix">We check credentials and references early, during screening.</p></li>
+<li data-in><h3>High hiring cost</h3><p>Permanent staff for short work means fixed cost.</p><p class="fix">Contract and temporary staff, only for as long as you need them.</p></li>
+  </ul></div>
+</section>
+
+<section class="slide paper" id="services" data-t="Services">
+  <div class="in"><h2 data-in>Every HR service, from first hire to exit interview</h2>
+    <div class="pils"><div class="pil" data-in><h3><a href="/recruitment">Recruitment Management</a></h3><p>Permanent, contract, leadership and bulk hiring, with payroll, from one team.</p><ul><li><a href="/recruitment">Permanent hiring and executive search</a></li><li><a href="/staffingsupport">Contract and temporary staffing</a></li><li><a href="/technical-interview">Technical interviews</a></li><li><a href="/psychometric-assessment">Psychometric assessment</a></li><li><a href="/exit-interview">Exit interviews</a></li><li><a href="/payroll-outsourcing-services">Payroll services</a></li></ul></div><div class="pil" data-in><h3><a href="/campushiring">Campus Nexus</a></h3><p>We hire freshers and train them, so they are ready to work from day one.</p><ul><li><a href="/campushiring">Campus hiring</a></li><li><a href="/soft-skill">Soft skill training</a></li><li><a href="/techtraining">Tech training on demand</a></li></ul></div><div class="pil" data-in><h3><a href="/hr-consulting">Virtual HR</a></h3><p>An outsourced HR team for companies without a full HR department.</p><ul><li><a href="/hr-consulting">HR consulting</a></li><li><a href="/organization-development">Organization development</a></li><li><a href="/compliance">Compliance support</a></li></ul></div></div></div>
+</section>
+
+<section class="slide navy" id="advantage" data-t="Advantage">
+  <div class="in adv">
+    <div><h2 data-in>The Talennexus advantage</h2><p class="lead" data-in>People are the strongest advantage any business has. We help you find them and keep them.</p></div>
+    <ul>
+      <li data-in><h3>360-degree HR suite</h3><p>Recruitment, staffing, payroll, campus hiring and Virtual HR with one partner.</p></li>
+      <li data-in><h3>Hiring that fits your goals</h3><p>We match people to your business plan, not only to a job description.</p></li>
+      <li data-in><h3>Compliance first</h3><p>Every process follows legal and statutory rules, to reduce your risk.</p></li>
+      <li data-in><h3>Ready to scale</h3><p>Five executives or 500 temporary staff, we grow with your demand.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="slide" id="industries" data-t="Industries">
+  <div class="in"><h2 data-in>We hire for both office and field roles in five industries</h2>
+    <table><thead><tr><th scope="col">Industry</th><th scope="col">Professional roles</th><th scope="col">Field and support roles</th></tr></thead><tbody>
+<tr data-in><th scope="row"><a href="/it">IT</a></th><td data-l="Professional roles">Software, cloud, data, QA and cybersecurity</td><td data-l="Field and support roles">IT support, network and field technicians</td></tr>
+<tr data-in><th scope="row"><a href="/healthcare">Healthcare</a></th><td data-l="Professional roles">Doctors, nurses, pharma and hospital admin</td><td data-l="Field and support roles">Ward, patient care and hospital support staff</td></tr>
+<tr data-in><th scope="row"><a href="/bfsi-hiring">Banking &amp; Finance</a></th><td data-l="Professional roles">Banks, NBFCs, fintech and insurance</td><td data-l="Field and support roles">Field collection, verification and branch support</td></tr>
+<tr data-in><th scope="row"><a href="/leadership">Retail &amp; Telecom</a></th><td data-l="Professional roles">Store, e-commerce and telecom network managers</td><td data-l="Field and support roles">Store staff, delivery, tower and fibre technicians</td></tr>
+<tr data-in><th scope="row"><a href="/#industries">FMCG</a></th><td data-l="Professional roles">Brand, plant, supply chain and sales</td><td data-l="Field and support roles">Machine operators, packers and warehouse staff</td></tr>
+    </tbody></table>
+    <p class="cities" data-in>We recruit in <a href="/recruitment-agency-in-chennai">Chennai</a>, <a href="/recruitment-agency-in-bangalore">Bangalore</a>, <a href="/recruitment-agency-in-mumbai">Mumbai</a>, <a href="/recruitment-agency-in-pune">Pune</a>, <a href="/recruitment-agency-in-hyderabad">Hyderabad</a>, <a href="/recruitment-agency-in-kochi">Kochi</a> and <a href="/it/recruitment-agency-in-india">across India</a>.</p>
+  </div>
+</section>
+
+<section class="slide paper" id="process" data-t="Process">
+  <div class="in"><h2 data-in>Eight steps from your requirement to day one</h2><ol class="steps">
+<li><span class="node">1</span><h3>Requirement gathering</h3><p>We learn the role, the team culture and your hiring goals.</p></li>
+<li><span class="node">2</span><h3>Talent sourcing</h3><p>Direct search, our database, professional networks and headhunting.</p></li>
+<li><span class="node">3</span><h3>Screening</h3><p>We check skills, experience and culture fit.</p></li>
+<li><span class="node">4</span><h3>Interview</h3><p>Structured interviews with a clear scorecard.</p></li>
+<li><span class="node">5</span><h3>Assessment</h3><p>Technical and psychometric tests that suit the role.</p></li>
+<li><span class="node">6</span><h3>Background verification</h3><p>Checks on past work, qualifications and references.</p></li>
+<li><span class="node">7</span><h3>Offer rollout</h3><p>We manage the offer and the negotiation.</p></li>
+<li><span class="node">8</span><h3>Onboarding</h3><p>Documents, joining formalities and orientation.</p></li>
+  </ol></div>
+</section>
+
+<section class="slide" id="compare" data-t="Why us">
+  <div class="in"><h2 data-in>What you get with us that a traditional agency may not give</h2>
+    <table class="cmp"><thead><tr><td></td><th scope="col" class="us">Talennexus</th><th scope="col">Traditional agency</th></tr></thead><tbody>
+<tr data-in><th scope="row">Speed</th><td class="us" data-l="Talennexus">Contract staff in 48 to 72 hours for common skills. Senior shortlists in 2 to 3 weeks.</td><td data-l="Traditional agency">Weeks of waiting, with no agreed timeline</td></tr>
+<tr data-in><th scope="row">Quality</th><td class="us" data-l="Talennexus">Skills, culture fit and long-term goals all checked</td><td data-l="Traditional agency">CVs matched on keywords</td></tr>
+<tr data-in><th scope="row">Contact</th><td class="us" data-l="Talennexus">One dedicated account manager, with weekly status reports</td><td data-l="Traditional agency">A different person each time</td></tr>
+<tr data-in><th scope="row">After joining</th><td class="us" data-l="Talennexus">Free replacement within the agreed guarantee period</td><td data-l="Traditional agency">The work ends when the person joins</td></tr>
+<tr data-in><th scope="row">Range</th><td class="us" data-l="Talennexus">Hiring, payroll, training and HR with one partner</td><td data-l="Traditional agency">A separate vendor for each job</td></tr>
+    </tbody></table></div>
+</section>
+
+<section class="slide navy" id="tools" data-t="Technology">
+  <div class="in"><h2 data-in>You can see your hiring and payroll at every stage</h2><div class="tools"><div data-in><h3>Hiring</h3><ul><li>Dashboards that show pipeline health and time to fill</li><li>AI-assisted matching for high-volume screening</li><li>Interview scorecards for every shortlist</li></ul></div><div data-in><h3>Attendance and pay</h3><ul><li>Daily attendance from biometric device, mobile or web</li><li>Leave requests with manager approval</li><li>Overtime, late-mark and half-day rules applied for you</li></ul></div><div data-in><h3>For your employees</h3><ul><li>Salary slips and Form 16 online, any time</li><li>Investment declaration without paperwork</li><li>Their own leave balance, always visible</li></ul></div></div></div>
+</section>
+
+<section class="slide" id="numbers" data-t="Numbers">
+  <div class="in"><h2 data-in>Our work so far</h2>
+    <ul class="nums">
+      <li data-in><span class="num" data-n="5">5+</span>Clients hiring with us</li>
+      <li data-in><span class="num" data-n="300">300+</span>Screened profiles shared</li>
+      <li data-in><span class="num" data-n="10">10+</span>Requirements worked on</li>
+    </ul>
+    <div class="partner">
+      <div><h2 data-in>Partner with Talennexus</h2><p class="lead" data-in>Join our partner network and add a new source of income to your business.</p></div>
+      <ul>
+        <li data-in><h3>Revenue opportunity</h3><p>Competitive commission on every successful placement.</p></li>
+        <li data-in><h3>Marketing support</h3><p>Co-branded material and help with finding leads.</p></li>
+        <li data-in><h3>Training</h3><p>Onboarding training for you and your team.</p></li>
+        <li data-in><h3>Business growth</h3><p>A partner manager who helps you grow.</p></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="slide navy" id="contact" data-t="Contact">
+  <div class="in close">
+    <div><h2 data-in>Let's build your team together</h2><p class="lead" data-in>Tell us the role, the location and when you need people. Our team replies within 24 hours on business days.</p>
+      <div class="btns" data-in><a class="btn" href="/contact">Send your requirement</a><a class="btn line" href="/">Visit our website</a></div></div>
+    <dl>
+      <div data-in><dt>Call</dt><dd><a href="tel:+919952978818">+91 995 297 8818</a></dd></div>
+      <div data-in><dt>Email</dt><dd><a href="mailto:connect@talennexus.com">connect@talennexus.com</a></dd></div>
+      <div data-in><dt>Website</dt><dd><a href="/">talennexus.com</a></dd></div>
+      <div data-in><dt>Looking for a job?</dt><dd><a href="/daily-jobs">See daily job updates</a></dd></div>
+    </dl>
+  </div>
+</section>
+</main>
+
+<script>
+(function () {
+  var $ = function (s) { return document.querySelector(s); }, root = document.documentElement;
+  var S = [].slice.call(document.querySelectorAll('.slide')), P = [], vh = 0, cur = -1, stack = false;
+  var calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!calm) root.classList.add('motion');
+  S.forEach(function (s) { s.querySelectorAll('[data-in], .steps li').forEach(function (e, i) { e.style.setProperty('--i', i); }); });
+  $('#nav').innerHTML = S.slice(1).map(function (s) { return '<a href="#' + s.id + '">' + s.dataset.t + '</a>'; }).join('');
+  var links = [].slice.call(document.querySelectorAll('#nav a'));
+
+  // On large screens each slide slides over the one before it. Positions are
+  // added up from heights, because sticky slides report a moving position.
+  function layout() {
+    vh = root.clientHeight; stack = innerWidth >= 900 && !calm; root.classList.toggle('stack', stack);
+    var y = 0; P = [];
+    S.forEach(function (s) { var h = s.offsetHeight; s.style.top = stack ? Math.min(0, vh - h) + 'px' : ''; P.push(Math.round(y)); y += h; });
+  }
+  function maxY() { return root.scrollHeight - vh; }
+  function spot(i) { return Math.min(maxY(), Math.max(0, P[i] - (innerWidth < 900 && i ? $('.bar').offsetHeight - 1 : 0))); }
+
+  var moving = false, goal = 0, raf = 0;
+  function to(y) {
+    y = Math.max(0, Math.min(y, maxY())); goal = y; cancelAnimationFrame(raf);
+    if (calm) { scrollTo(0, y); return; }
+    var from = scrollY, t0 = performance.now(); moving = true;
+    (function tick(now) {
+      var k = Math.min(1, Math.max(0, (now - t0) / 850)), e = k < .5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2;
+      scrollTo(0, from + (y - from) * e);
+      if (k < 1) raf = requestAnimationFrame(tick); else moving = false;
+    })(t0);
+  }
+  // One step = next slide, or the next part of a slide that is taller than the screen
+  function step(d) {
+    var y = moving ? goal : scrollY, i = 0; P.forEach(function (p, k) { if (spot(k) <= y + 4) i = k; });
+    var end = i + 1 < P.length ? spot(i + 1) : maxY(), last = stack ? Math.max(spot(i), end - vh) : spot(i);
+    if (d > 0) to(stack && y < last - 8 ? Math.min(last, y + vh * .75) : end);
+    else to(y > spot(i) + 8 ? Math.max(spot(i), stack ? y - vh * .75 : 0) : spot(Math.max(0, i - 1)));
+  }
+  $('#next').onclick = function () { step(1); }; $('#prev').onclick = function () { step(-1); };
+  $('#fs').onclick = function () { var p = document.fullscreenElement ? document.exitFullscreen() : root.requestFullscreen && root.requestFullscreen(); if (p && p.catch) p.catch(function () {}); };
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a[href^="#"]'), i = a ? S.indexOf($(a.getAttribute('href'))) : -1;
+    if (i > -1) { e.preventDefault(); to(spot(i)); }
+  });
+  addEventListener('keydown', function (e) {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    var k = e.key, space = k === ' ' && !e.target.closest('a, button'), d = 0;
+    if (k === 'ArrowDown' || k === 'ArrowRight' || k === 'PageDown' || (space && !e.shiftKey)) d = 1;
+    else if (k === 'ArrowUp' || k === 'ArrowLeft' || k === 'PageUp' || space) d = -1;
+    else if (k === 'Home' || k === 'End') { e.preventDefault(); to(k === 'Home' ? 0 : spot(S.length - 1)); }
+    if (d) { e.preventDefault(); if (!moving) step(d); }
+  });
+  // One turn of the wheel moves one slide; leftover trackpad momentum is ignored
+  var lastWheel = 0, avg = 0, free = 0;
+  addEventListener('wheel', function (e) {
+    if (!stack || e.ctrlKey) return; e.preventDefault();
+    var now = performance.now(), v = Math.abs(e.deltaY) * (e.deltaMode === 1 ? 32 : 1), gap = now - lastWheel, fresh = gap > 160 || (v > avg * 1.8 && v > 30);
+    lastWheel = now; avg = gap > 160 ? v : avg * .7 + v * .3;
+    if (moving || now < free || v < 4 || !fresh) return;
+    step(e.deltaY > 0 ? 1 : -1); free = now + 950;
+  }, { passive: false });
+  // Keyboard users: bring the slide with the focused link into view
+  document.addEventListener('focusin', function (e) {
+    var s = e.target.closest('.slide'); if (!s || !stack || moving || !e.target.matches(':focus-visible')) return;
+    var i = S.indexOf(s); if (i !== cur) to(spot(i));
+  });
+
+  function count(s) {
+    s.querySelectorAll('[data-n]').forEach(function (el) {
+      var n = +el.dataset.n, t0 = performance.now(), w = el.offsetWidth; el.style.minWidth = w + 'px';
+      (function tick(now) { var k = Math.min(1, Math.max(0, (now - t0 - 250) / 1100)); el.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))) + '+'; if (k < 1) requestAnimationFrame(tick); })(t0);
+    });
+  }
+  // Keep the current slide's link in view when the row of links can be swiped
+  function showLink(k) {
+    var n = $('#nav'), a = links[k];
+    if (n.scrollWidth > n.clientWidth) n.scrollTo({ left: a ? a.offsetLeft - n.offsetLeft - (n.clientWidth - a.offsetWidth) / 2 : 0, behavior: calm ? 'auto' : 'smooth' });
+  }
+  function mark() {
+    var y = scrollY, i = 0;
+    P.forEach(function (p, k) {
+      if (p <= y + vh * .5) i = k;
+      if (p <= y + vh * .72 && !S[k].classList.contains('seen')) { S[k].classList.add('seen'); if (!calm) count(S[k]); }
+    });
+    if (y >= maxY() - 2) i = S.length - 1;
+    $('#prog').style.transform = 'scaleX(' + Math.min(1, y / Math.max(1, maxY())) + ')';
+    if (i !== cur) { cur = i; $('#count').textContent = (i + 1) + ' / ' + S.length; links.forEach(function (a, k) { a.classList.toggle('cur', k === i - 1); if (k === i - 1) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); }); showLink(i - 1); }
+  }
+  addEventListener('scroll', mark, { passive: true });
+  var rt, wide = innerWidth;
+  addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { var i = cur, turn = wide !== innerWidth; wide = innerWidth; layout(); if ((stack || turn) && !moving) scrollTo(0, spot(i)); mark(); }, 120); });
+  layout(); requestAnimationFrame(function () { requestAnimationFrame(mark); });
+  function ready() { layout(); var i = S.indexOf(location.hash.length > 1 ? document.getElementById(location.hash.slice(1)) : null); if (i > 0 && !moving) scrollTo(0, spot(i)); mark(); }
+  if (document.fonts) document.fonts.ready.then(ready); addEventListener('load', ready);
+})();
+</script>
+</body>
+</html>
