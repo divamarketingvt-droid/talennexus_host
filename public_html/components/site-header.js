@@ -21,6 +21,17 @@
   var SCRIPT_SRC = document.currentScript && document.currentScript.src;
   var ROOT = SCRIPT_SRC ? new URL('../', SCRIPT_SRC) : new URL('/', location.href);
 
+  /* Christmas theme: load components/site-snow.js on every page that uses
+     this header, so no page needs its own <script> tag for it.
+     Remove these lines to turn the theme off for good. */
+  (function loadSnow() {
+    if (document.querySelector('script[src*="site-snow.js"]')) return;
+    var s = document.createElement('script');
+    s.src = new URL('components/site-snow.js', ROOT).href;
+    s.defer = true;
+    document.head.appendChild(s);
+  })();
+
   /* ------------------------------ DATA ------------------------------ */
   var LOGO = { src: 'assets/tl-logo.svg', alt: 'Talennexus' };
 
