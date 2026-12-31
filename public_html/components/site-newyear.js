@@ -1,7 +1,7 @@
 /* =====================================================================
    site-newyear.js — New Year theme for the whole site
    - Gold, blue and silver confetti falling over every page
-   - A party hat on the first word of every page's main heading (h1)
+   - A small badge next to the logo: the old year rolls away, the new one rolls in
    - Fireworks bursting behind the top section of every page (desktop)
    - A small "Happy New Year" greeting card, shown once per visit
 
@@ -37,10 +37,22 @@
       'to{transform:translate(var(--drift,0),calc(100vh + 60px)) rotate(var(--spin,360deg))}}' +
     '@keyframes nyFlip{from{transform:rotateX(0)}to{transform:rotateX(180deg)}}' +
 
-    /* ---- party hat on the heading ---- */
-    'ny-hat{position:relative;display:inline-block}' +
-    '.ny-hat{position:absolute;left:-.16em;top:-.86em;width:.8em;height:auto;transform:rotate(-16deg);' +
-      'pointer-events:none;filter:drop-shadow(0 2px 2px rgba(0,0,0,.18))}' +
+    /* ---- year badge next to the logo ---- */
+    '.ny-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;' +
+      'margin-left:2px;padding:5px 14px 6px;border-radius:12px;line-height:1;font-family:Poppins,Inter,sans-serif;' +
+      'background:linear-gradient(135deg,#fff8e1,#ffe9a8);border:1px solid #f1cf6b;' +
+      'box-shadow:0 3px 10px rgba(224,165,38,.25);pointer-events:none;user-select:none}' +
+    '.ny-badge small{font-size:9.5px;font-weight:600;letter-spacing:.6px;text-transform:uppercase;color:#a8780f;margin-bottom:3px}' +
+    '.ny-badge .ny-num{display:flex;font-size:20px;font-weight:800;color:#1e3a5f;letter-spacing:.5px}' +
+    '.ny-badge .ny-roll{display:inline-block;height:1em;overflow:hidden;position:relative}' +
+    '.ny-badge .ny-roll span{display:block;height:1em;line-height:1;animation:nyRoll 6s ease-in-out infinite}' +
+    '.ny-badge .ny-roll .ny-new{color:#2f6fb5}' +
+    /* hold the old digit, roll up to the new one, hold it, then start again */
+    '@keyframes nyRoll{0%,22%{transform:translateY(0)}32%,92%{transform:translateY(-100%)}100%{transform:translateY(0)}}' +
+    '@media (max-width:1199.98px){.ny-badge{margin-right:auto;margin-left:6px;padding:4px 10px 5px}' +
+      '.ny-badge small{font-size:8px}.ny-badge .ny-num{font-size:16px}}' +
+    '@media (max-width:360px){.ny-badge{display:none}}' +
+    '@media (prefers-reduced-motion:reduce){.ny-badge .ny-roll span{animation:none;transform:translateY(-100%)}}' +
 
     /* ---- fireworks behind the top section ---- */
     '.ny-host{isolation:isolate}' +
@@ -64,17 +76,6 @@
     '#ny-greet button:hover{background:rgba(255,255,255,.3)}' +
     '@media (max-width:576px){#ny-greet{left:12px;right:88px;bottom:14px;max-width:none}}' +
     '@media (prefers-reduced-motion:reduce){#ny-greet{transition:none}}';
-
-  var HAT =
-    '<svg class="ny-hat" viewBox="0 0 40 56" aria-hidden="true" focusable="false">' +
-    '<defs><clipPath id="nyHatClip"><path d="M20 6 L36 50 H4 Z"/></clipPath></defs>' +
-    '<path d="M20 6 L36 50 H4 Z" fill="#3b82d6" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/>' +
-    '<g clip-path="url(#nyHatClip)" fill="#f5c542">' +
-    '<path d="M0 22 L40 10 V16 L0 28 Z"/><path d="M0 36 L40 24 V30 L0 42 Z"/></g>' +
-    '<g fill="#fff"><circle cx="13" cy="33" r="1.6"/><circle cx="25" cy="40" r="1.6"/><circle cx="21" cy="22" r="1.4"/></g>' +
-    '<rect x="2" y="47" width="36" height="7" rx="3.5" fill="#ffe08a"/>' +
-    '<circle cx="20" cy="6" r="5.5" fill="#f5c542"/><circle cx="18.5" cy="4.5" r="1.8" fill="#fff" opacity=".7"/>' +
-    '</svg>';
 
   function addStyles() {
     var s = document.createElement('style');
@@ -119,25 +120,22 @@
     return null;
   }
 
-  /* Party hat on the first word of the main heading */
-  function addHat() {
-    var h1 = mainHeading();
-    if (!h1 || h1.querySelector('ny-hat')) return;
-    var walker = document.createTreeWalker(h1, NodeFilter.SHOW_TEXT, {
-      acceptNode: function (n) { return /\S/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP; }
-    });
-    var node = walker.nextNode();
-    if (!node) return;
-    var m = node.nodeValue.match(/^(\s*)(\S+)([\s\S]*)$/);
-    if (!m) return;
-    var word = document.createElement('ny-hat');
-    word.innerHTML = HAT;
-    word.appendChild(document.createTextNode(m[2]));
-    var frag = document.createDocumentFragment();
-    if (m[1]) frag.appendChild(document.createTextNode(m[1]));
-    frag.appendChild(word);
-    if (m[3]) frag.appendChild(document.createTextNode(m[3]));
-    node.parentNode.replaceChild(frag, node);
+  /* Year badge next to the logo: "2026" rolls up and away, "2027" rolls in */
+  function addBadge() {
+    var brand = document.querySelector('site-header .navbar-brand');
+    if (!brand || document.querySelector('.ny-badge')) return;
+    var oldY = String(YEAR - 1), newY = String(YEAR);
+    // the digits the two years share stay still; only the rest rolls
+    var i = 0;
+    while (i < newY.length - 1 && oldY[i] === newY[i]) i++;
+    var b = document.createElement('div');
+    b.className = 'ny-badge';
+    b.setAttribute('role', 'img');
+    b.setAttribute('aria-label', 'Happy New Year ' + newY);
+    b.innerHTML = '<small>Happy New Year</small>' +
+      '<span class="ny-num" aria-hidden="true">' + newY.slice(0, i) +
+      '<span class="ny-roll"><span>' + oldY.slice(i) + '</span><span class="ny-new">' + newY.slice(i) + '</span></span></span>';
+    brand.parentNode.insertBefore(b, brand.nextSibling);
   }
 
   /* Fireworks drawn on a canvas behind the top section's content */
@@ -240,7 +238,7 @@
   function init() {
     addStyles();
     addConfetti();
-    addHat();
+    addBadge();
     addFireworks();
     addGreeting();
   }
