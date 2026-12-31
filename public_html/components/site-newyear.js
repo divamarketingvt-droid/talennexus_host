@@ -22,7 +22,8 @@
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var COLORS = ['#f5c542', '#e0a526', '#ffe08a', '#4a90d9', '#1e3a5f', '#c9d3df', '#6fa8e3'];
+  // bright colours only: dark pieces looked like specks of dirt on light backgrounds
+  var COLORS = ['#f5c542', '#e0a526', '#ffe08a', '#4a90d9', '#c9d3df', '#6fa8e3'];
 
   var CSS = '' +
     /* ---- falling confetti ---- */
