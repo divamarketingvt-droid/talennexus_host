@@ -1,8 +1,7 @@
 /* =====================================================================
    site-newyear.js — New Year theme for the whole site
-   - Gold, blue and silver confetti falling over every page
    - A small badge next to the logo: the old year rolls away, the new one rolls in
-   - Balloons rising and gold sparkles twinkling in the top section of every page (desktop)
+   - Gold and blue balloons rising in the top section of every page (desktop)
    - A small "Happy New Year" greeting card, shown once per visit
 
    Loaded by components/site-header.js for 3 days: 31 December, 1 and 2 January.
@@ -22,20 +21,7 @@
   var reduceMotion = window.matchMedia &&
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // bright colours only: dark pieces looked like specks of dirt on light backgrounds
-  var COLORS = ['#f5c542', '#e0a526', '#ffe08a', '#4a90d9', '#c9d3df', '#6fa8e3'];
-
   var CSS = '' +
-    /* ---- falling confetti ---- */
-    '#site-confetti{position:fixed;inset:0;pointer-events:none;z-index:1029;overflow:hidden}' +
-    '#site-confetti i{position:absolute;top:-30px;display:block;border-radius:2px;opacity:.9;' +
-      'animation:nyFall linear infinite}' +
-    '#site-confetti i b{display:block;width:100%;height:100%;border-radius:inherit;background:inherit;' +
-      'animation:nyFlip ease-in-out infinite alternate}' +
-    '@keyframes nyFall{from{transform:translate(0,0) rotate(0)}' +
-      'to{transform:translate(var(--drift,0),calc(100vh + 60px)) rotate(var(--spin,360deg))}}' +
-    '@keyframes nyFlip{from{transform:rotateX(0)}to{transform:rotateX(180deg)}}' +
-
     /* ---- year badge next to the logo ---- */
     '.ny-badge{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;flex-shrink:0;' +
       'margin-left:2px;padding:5px 14px 6px;border-radius:12px;line-height:1;font-family:Poppins,Inter,sans-serif;' +
@@ -53,7 +39,7 @@
     '@media (max-width:360px){.ny-badge{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.ny-badge .ny-roll span{animation:none;transform:translateY(-100%)}}' +
 
-    /* ---- balloons and sparkles behind the top section ---- */
+    /* ---- balloons behind the top section ---- */
     '.ny-host{isolation:isolate}' +
     '.ny-fx{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}' +
     '.ny-balloon{position:absolute;bottom:-160px;animation:nyRise linear infinite}' +
@@ -67,10 +53,6 @@
       'background:linear-gradient(rgba(30,58,95,.45),rgba(30,58,95,0))}' +
     '@keyframes nyRise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h) - 320px))}}' +
     '@keyframes nySway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}' +
-    '.ny-spark{position:absolute;width:var(--s);height:var(--s);' +
-      'background:#f5c542;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);' +
-      'animation:nyTwinkle 2.4s ease-in-out infinite}' +
-    '@keyframes nyTwinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}' +
     '@media (max-width:991.98px){.ny-fx{display:none}}' +
 
     /* ---- greeting card ---- */
@@ -96,33 +78,6 @@
     s.id = 'site-newyear-styles';
     s.textContent = CSS;
     document.head.appendChild(s);
-  }
-
-  /* Confetti falling across the full width of the page */
-  function addConfetti() {
-    if (reduceMotion || document.getElementById('site-confetti')) return;
-    var box = document.createElement('div');
-    box.id = 'site-confetti';
-    box.setAttribute('aria-hidden', 'true');
-    var n = window.innerWidth < 768 ? 18 : 40;
-    for (var i = 0; i < n; i++) {
-      var c = document.createElement('i');
-      var w = 7 + Math.random() * 6;
-      c.style.width = w + 'px';
-      c.style.height = (Math.random() < 0.3 ? w : w * 0.45) + 'px';
-      if (Math.random() < 0.25) c.style.borderRadius = '50%';
-      c.style.background = COLORS[i % COLORS.length];
-      c.style.left = ((i + Math.random()) / n * 100) + '%';
-      c.style.setProperty('--drift', (Math.random() * 80 - 40) + 'px');
-      c.style.setProperty('--spin', (Math.random() < 0.5 ? '-' : '') + (300 + Math.random() * 360) + 'deg');
-      c.style.animationDuration = (9 + Math.random() * 8) + 's';
-      c.style.animationDelay = (-Math.random() * 17) + 's';
-      var b = document.createElement('b');
-      b.style.animationDuration = (0.6 + Math.random() * 0.9) + 's';
-      c.appendChild(b);
-      box.appendChild(c);
-    }
-    document.body.appendChild(box);
   }
 
   /* The page's main heading (h1), skipping the site header */
@@ -152,7 +107,7 @@
     brand.parentNode.insertBefore(b, brand.nextSibling);
   }
 
-  /* Balloons rising and sparkles twinkling behind the top section's content */
+  /* Balloons rising behind the top section's content */
   function addBalloons() {
     if (reduceMotion || window.innerWidth < 992) return;
     var h1 = mainHeading();
@@ -188,17 +143,6 @@
       fx.appendChild(el);
     });
 
-    var sparks = [[64, 18, 22], [72, 62, 16], [80, 30, 24], [88, 72, 18], [94, 22, 16], [60, 80, 18], [98, 52, 20]];
-    sparks.forEach(function (p, i) {
-      var sp = document.createElement('span');
-      sp.className = 'ny-spark';
-      sp.style.left = p[0] + '%';
-      sp.style.top = p[1] + '%';
-      sp.style.setProperty('--s', p[2] + 'px');
-      sp.style.animationDelay = (-i * 0.45) + 's';
-      fx.appendChild(sp);
-    });
-
     hero.insertBefore(fx, hero.firstChild);
   }
 
@@ -226,7 +170,6 @@
 
   function init() {
     addStyles();
-    addConfetti();
     addBadge();
     addBalloons();
     addGreeting();
