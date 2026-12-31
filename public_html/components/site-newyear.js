@@ -2,7 +2,7 @@
    site-newyear.js — New Year theme for the whole site
    - Gold, blue and silver confetti falling over every page
    - A small badge next to the logo: the old year rolls away, the new one rolls in
-   - Fireworks bursting behind the top section of every page (desktop)
+   - Balloons rising and gold sparkles twinkling in the top section of every page (desktop)
    - A small "Happy New Year" greeting card, shown once per visit
 
    Loaded by components/site-header.js for 3 days: 31 December, 1 and 2 January.
@@ -23,8 +23,6 @@
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   var COLORS = ['#f5c542', '#e0a526', '#ffe08a', '#4a90d9', '#1e3a5f', '#c9d3df', '#6fa8e3'];
-  // bright colours only for fireworks, so they never look like dark specks
-  var FX_COLORS = ['#f5c542', '#ffd45c', '#4a90d9', '#6fa8e3', '#c9d3df'];
 
   var CSS = '' +
     /* ---- falling confetti ---- */
@@ -54,9 +52,24 @@
     '@media (max-width:360px){.ny-badge{display:none}}' +
     '@media (prefers-reduced-motion:reduce){.ny-badge .ny-roll span{animation:none;transform:translateY(-100%)}}' +
 
-    /* ---- fireworks behind the top section ---- */
+    /* ---- balloons and sparkles behind the top section ---- */
     '.ny-host{isolation:isolate}' +
-    '.ny-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:-1}' +
+    '.ny-fx{position:absolute;inset:0;pointer-events:none;z-index:-1;overflow:hidden}' +
+    '.ny-balloon{position:absolute;bottom:-160px;animation:nyRise linear infinite}' +
+    '.ny-balloon .ny-ball{display:block;width:var(--w);height:calc(var(--w) * 1.2);border-radius:50% 50% 48% 48%;' +
+      'background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.75) 0 8%,transparent 22%),var(--c);' +
+      'box-shadow:inset -6px -8px 14px rgba(0,0,0,.12);animation:nySway 4s ease-in-out infinite alternate;' +
+      'transform-origin:50% 100%;position:relative}' +
+    '.ny-balloon .ny-ball::after{content:"";position:absolute;left:50%;bottom:-6px;width:10px;height:8px;' +
+      'transform:translateX(-50%);background:var(--c);clip-path:polygon(50% 0,100% 100%,0 100%)}' +
+    '.ny-balloon .ny-string{display:block;width:1.5px;height:70px;margin:6px auto 0;' +
+      'background:linear-gradient(rgba(30,58,95,.45),rgba(30,58,95,0))}' +
+    '@keyframes nyRise{from{transform:translateY(0)}to{transform:translateY(calc(-1 * var(--h) - 320px))}}' +
+    '@keyframes nySway{from{transform:rotate(-5deg)}to{transform:rotate(5deg)}}' +
+    '.ny-spark{position:absolute;width:var(--s);height:var(--s);' +
+      'background:#f5c542;clip-path:polygon(50% 0,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0 50%,39% 39%);' +
+      'animation:nyTwinkle 2.4s ease-in-out infinite}' +
+    '@keyframes nyTwinkle{0%,100%{opacity:.15;transform:scale(.6) rotate(0)}50%{opacity:1;transform:scale(1) rotate(45deg)}}' +
     '@media (max-width:991.98px){.ny-fx{display:none}}' +
 
     /* ---- greeting card ---- */
@@ -138,8 +151,8 @@
     brand.parentNode.insertBefore(b, brand.nextSibling);
   }
 
-  /* Fireworks drawn on a canvas behind the top section's content */
-  function addFireworks() {
+  /* Balloons rising and sparkles twinkling behind the top section's content */
+  function addBalloons() {
     if (reduceMotion || window.innerWidth < 992) return;
     var h1 = mainHeading();
     if (!h1) return;
@@ -148,69 +161,44 @@
     if (getComputedStyle(hero).position === 'static') hero.style.position = 'relative';
     hero.classList.add('ny-host');
 
-    var cv = document.createElement('canvas');
-    cv.className = 'ny-fx';
-    cv.setAttribute('aria-hidden', 'true');
-    hero.insertBefore(cv, hero.firstChild);
-    var ctx = cv.getContext('2d');
-    var W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    function size() {
-      W = hero.clientWidth; H = hero.clientHeight;
-      cv.width = W * dpr; cv.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-    size();
-    window.addEventListener('resize', size);
+    var fx = document.createElement('div');
+    fx.className = 'ny-fx';
+    fx.setAttribute('aria-hidden', 'true');
+    fx.style.setProperty('--h', hero.clientHeight + 'px');
+    window.addEventListener('resize', function () { fx.style.setProperty('--h', hero.clientHeight + 'px'); });
 
-    var rockets = [], sparks = [], last = 0, nextLaunch = 600, visible = true;
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(hero);
-    }
+    // balloons on the right side only, away from the heading and text
+    var balloons = [
+      { x: 68, w: 46, c: '#f5c542', d: 16, delay: 0 },
+      { x: 76, w: 38, c: '#4a90d9', d: 19, delay: -7 },
+      { x: 84, w: 52, c: '#e0a526', d: 17, delay: -12 },
+      { x: 91, w: 40, c: '#6fa8e3', d: 21, delay: -3 },
+      { x: 96, w: 34, c: '#ffd45c', d: 18, delay: -10 }
+    ];
+    balloons.forEach(function (b) {
+      var el = document.createElement('span');
+      el.className = 'ny-balloon';
+      el.style.left = b.x + '%';
+      el.style.setProperty('--w', b.w + 'px');
+      el.style.setProperty('--c', b.c);
+      el.style.animationDuration = b.d + 's';
+      el.style.animationDelay = b.delay + 's';
+      el.innerHTML = '<span class="ny-ball"></span><span class="ny-string"></span>';
+      fx.appendChild(el);
+    });
 
-    function launch() {
-      // burst on the right side only, away from the heading and text
-      var side = 0.66 + Math.random() * 0.3;
-      rockets.push({
-        x: W * side, y: H, ty: H * (0.15 + Math.random() * 0.3),
-        vy: -(H * 0.0016 + 0.5), color: FX_COLORS[Math.floor(Math.random() * FX_COLORS.length)]
-      });
-    }
-    function burst(r) {
-      var count = 64;
-      for (var i = 0; i < count; i++) {
-        var a = (Math.PI * 2 * i) / count, sp = 2.2 + Math.random() * 2.6;
-        sparks.push({ x: r.x, y: r.y, vx: Math.cos(a) * sp, vy: Math.sin(a) * sp, life: 1,
-          color: Math.random() < 0.3 ? '#ffe08a' : r.color });
-      }
-    }
-    function frame(t) {
-      requestAnimationFrame(frame);
-      if (!visible || document.hidden) { last = t; return; }
-      var dt = Math.min((t - last) / 16.7, 3); last = t;
-      nextLaunch -= dt * 16.7;
-      if (nextLaunch <= 0) { launch(); nextLaunch = 1000 + Math.random() * 1100; }
-      ctx.clearRect(0, 0, W, H);
-      for (var i = rockets.length - 1; i >= 0; i--) {
-        var r = rockets[i];
-        r.y += r.vy * dt * 4;
-        ctx.fillStyle = r.color;
-        ctx.globalAlpha = 0.8;
-        ctx.fillRect(r.x - 1, r.y, 2, 10);
-        if (r.y <= r.ty) { burst(r); rockets.splice(i, 1); }
-      }
-      for (var j = sparks.length - 1; j >= 0; j--) {
-        var s = sparks[j];
-        s.x += s.vx * dt; s.y += s.vy * dt;
-        s.vx *= 0.985; s.vy = s.vy * 0.985 + 0.03 * dt;
-        s.life -= 0.010 * dt;
-        if (s.life <= 0) { sparks.splice(j, 1); continue; }
-        ctx.globalAlpha = Math.min(1, Math.max(s.life, 0) * 1.1);
-        ctx.fillStyle = s.color;
-        ctx.beginPath(); ctx.arc(s.x, s.y, 3, 0, Math.PI * 2); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    }
-    requestAnimationFrame(frame);
+    var sparks = [[64, 18, 22], [72, 62, 16], [80, 30, 24], [88, 72, 18], [94, 22, 16], [60, 80, 18], [98, 52, 20]];
+    sparks.forEach(function (p, i) {
+      var sp = document.createElement('span');
+      sp.className = 'ny-spark';
+      sp.style.left = p[0] + '%';
+      sp.style.top = p[1] + '%';
+      sp.style.setProperty('--s', p[2] + 'px');
+      sp.style.animationDelay = (-i * 0.45) + 's';
+      fx.appendChild(sp);
+    });
+
+    hero.insertBefore(fx, hero.firstChild);
   }
 
   /* Greeting card, bottom-left, shown once per visit */
@@ -239,7 +227,7 @@
     addStyles();
     addConfetti();
     addBadge();
-    addFireworks();
+    addBalloons();
     addGreeting();
   }
 
