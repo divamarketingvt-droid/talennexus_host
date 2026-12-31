@@ -21,13 +21,17 @@
   var SCRIPT_SRC = document.currentScript && document.currentScript.src;
   var ROOT = SCRIPT_SRC ? new URL('../', SCRIPT_SRC) : new URL('/', location.href);
 
-  /* Christmas theme: load components/site-snow.js on every page that uses
-     this header, so no page needs its own <script> tag for it.
-     Remove these lines to turn the theme off for good. */
-  (function loadSnow() {
-    if (document.querySelector('script[src*="site-snow.js"]')) return;
+  /* Seasonal themes, loaded on every page that uses this header:
+       1–30 December       → components/site-snow.js    (Christmas)
+       31 December–2 Jan   → components/site-newyear.js (New Year, 3 days)
+     Remove these lines to turn the themes off for good. */
+  (function loadSeasonalTheme() {
+    var d = new Date(), m = d.getMonth(), day = d.getDate(), file = null;
+    if (m === 11 && day <= 30) file = 'site-snow.js';
+    else if ((m === 11 && day === 31) || (m === 0 && day <= 2)) file = 'site-newyear.js';
+    if (!file || document.querySelector('script[src*="' + file + '"]')) return;
     var s = document.createElement('script');
-    s.src = new URL('components/site-snow.js', ROOT).href;
+    s.src = new URL('components/' + file, ROOT).href;
     s.defer = true;
     document.head.appendChild(s);
   })();
